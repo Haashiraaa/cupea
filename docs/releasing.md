@@ -26,7 +26,7 @@ Releases happen **only from `main`**.
 |---|---|---|
 | `feat:` | Features | minor bump (0.1.0 → 0.2.0) |
 | `fix:`, `perf:` | Bug fixes, Performance | patch bump (0.1.0 → 0.1.1) |
-| `refactor:`, `docs:` | Refactoring, Documentation | no release on their own |
+| `refactor:`, `docs:` | Refactoring, Documentation | patch bump |
 | `test:`, `chore:`, `ci:`, `build:`, `style:` | hidden | no release on their own |
 | `feat!:` or a `BREAKING CHANGE:` footer | Features, flagged | minor bump before 1.0, major after |
 
