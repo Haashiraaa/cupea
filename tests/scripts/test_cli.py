@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from backend.src.exceptions.errors import CopeaError
+from backend.src.exceptions.errors import CupeaError
 from scripts import cli
 
 
@@ -28,8 +28,8 @@ def test_our_own_errors_show_no_traceback(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     def fail(*_: object, **__: object) -> None:
-        raise CopeaError("do this")
+        raise CupeaError("do this")
 
     monkeypatch.setattr(cli.runpy, "run_module", fail)
     assert cli.main(["check", "channels"]) == 1
-    assert capsys.readouterr().err == "copea: do this\n"
+    assert capsys.readouterr().err == "cupea: do this\n"

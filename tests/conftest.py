@@ -16,9 +16,9 @@ import pytest
 from cryptography.fernet import Fernet
 from sqlalchemy.orm import Session
 
-os.environ["DATABASE_URL"] = "sqlite:////nowhere/copea_test"
+os.environ["DATABASE_URL"] = "sqlite:////nowhere/cupea_test"
 os.environ["ENCRYPTION_KEY"] = Fernet.generate_key().decode()  # never the real one
-os.environ["ERROR_LOG_DIR"] = tempfile.mkdtemp(prefix="copea-test-logs-")
+os.environ["ERROR_LOG_DIR"] = tempfile.mkdtemp(prefix="cupea-test-logs-")
 
 
 @pytest.fixture
@@ -28,7 +28,7 @@ def database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     from backend.src.db.session import session_factory
     from scripts.setup import database as setup
 
-    file = tmp_path / "copea_test"
+    file = tmp_path / "cupea_test"
     monkeypatch.setattr(get_settings(), "database_url", f"sqlite:///{file}")
     session_factory.cache_clear()
     setup.main([])

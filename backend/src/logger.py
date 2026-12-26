@@ -1,4 +1,4 @@
-"""The one logger every copea module uses: haashi's Logger, whose errors can be
+"""The one logger every cupea module uses: haashi's Logger, whose errors can be
 saved with their tracebacks to the shared error log.
 
     from backend.src.logger import logger, report_error
@@ -6,7 +6,7 @@ saved with their tracebacks to the shared error log.
     report_error("message 7 was not copied", exc, context="chat -100123")
 
 Messages are plain strings (use f-strings). Lines go to stderr as
-`2026-12-17 20:30:06 [INFO] copea: message`, in colour on a terminal; LOG_LEVEL picks the lowest
+`2026-12-17 20:30:06 [INFO] cupea: message`, in colour on a terminal; LOG_LEVEL picks the lowest
 level shown and LOG_JSON=true prints JSON lines instead. The error log is one JSON object per line in ERROR_LOG_DIR/errors_log.jsonl
 (default logs/), via haashi's JsonlErrorLogger: safe when several processes
 write at once, rotated at 5 MB with 5 old files kept.
@@ -33,7 +33,7 @@ def get_error_log() -> JsonlErrorLogger:
 
 def make_logger() -> Logger:
     settings = get_settings()
-    return Logger(level=settings.log_level, name="copea", show_time=True, json=settings.log_json)
+    return Logger(level=settings.log_level, name="cupea", show_time=True, json=settings.log_json)
 
 
 logger = make_logger()

@@ -1,7 +1,7 @@
 """Log in to Telegram, or log out again.
 
-    copea setup telegram            # asks for your API ID and hash, phone number and code
-    copea setup telegram --remove   # logs Copea out at Telegram and deletes the login here
+    cupea setup telegram            # asks for your API ID and hash, phone number and code
+    cupea setup telegram --remove   # logs Cupea out at Telegram and deletes the login here
 
 Get the API ID and hash at https://my.telegram.org (API development tools). The login is encrypted
 before it is stored. Use the account that is in the channel you copy from and may post in the
@@ -44,7 +44,7 @@ def add() -> int:
         ))
         queries.save_login(session, login, crypto)
         session.commit()
-    print("logged in. Next: copea setup channels")
+    print("logged in. Next: cupea setup channels")
     return 0
 
 

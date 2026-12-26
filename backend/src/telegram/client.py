@@ -14,7 +14,7 @@ from backend.src.exceptions.errors import NotSignedIn, SourceError
 from backend.src.schemas import ChannelInfo, TelegramLogin
 from backend.src.telegram.channels import read_channels
 
-SIGN_IN_AGAIN = "Telegram no longer accepts this login. Log in again with\n  copea setup telegram"
+SIGN_IN_AGAIN = "Telegram no longer accepts this login. Log in again with\n  cupea setup telegram"
 
 
 def make_client(login: TelegramLogin) -> TelegramClient:
@@ -22,7 +22,7 @@ def make_client(login: TelegramLogin) -> TelegramClient:
         StringSession(login.session.get_secret_value()),
         login.api_id,
         login.api_hash.get_secret_value(),
-        device_model="Copea",
+        device_model="Cupea",
         sequential_updates=True,  # one message at a time, in the order they were posted
         raise_last_call_error=True,  # Telegram's own error, not "failed 5 times"
     )
@@ -69,7 +69,7 @@ async def borrow(login: TelegramLogin) -> Connection:
     """The connection for this login, made if there is none. Give it back when done."""
     name = login.session.get_secret_value()
     if not name:
-        raise NotSignedIn("You are not logged in to Telegram. Log in with\n  copea setup telegram")
+        raise NotSignedIn("You are not logged in to Telegram. Log in with\n  cupea setup telegram")
     connection = _open.get(name)
     if connection is None:
         connection = Connection(make_client(login))

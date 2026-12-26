@@ -8,7 +8,7 @@ from typing import ClassVar
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from backend.src.exceptions.errors import CopeaError, PluginDefinitionError, UnknownPlugin
+from backend.src.exceptions.errors import CupeaError, PluginDefinitionError, UnknownPlugin
 from backend.src.plugins import Plugin
 
 
@@ -79,7 +79,7 @@ def test_names_are_unique_per_kind() -> None:
 
 
 def test_errors_share_one_base_and_keep_builtin_types() -> None:
-    with pytest.raises(CopeaError):
+    with pytest.raises(CupeaError):
         Widget.get("nope")
     with pytest.raises(KeyError):
         Widget.get("nope")

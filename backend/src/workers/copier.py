@@ -1,6 +1,6 @@
 """The long-running process: listens to From and copies to To, until it is stopped.
 
-Started by `copea jobs copy`. It ends with an error when Telegram no longer accepts the login or
+Started by `cupea jobs copy`. It ends with an error when Telegram no longer accepts the login or
 closes the connection for good, so whatever started it (systemd, Docker) can start it again.
 """
 
@@ -35,9 +35,9 @@ def load_route() -> Route:
             row = queries.stored_route(session)
             login = queries.stored_login(session, get_crypto())
             if login is None:
-                raise NotSignedIn("You are not logged in to Telegram. Log in with\n  copea setup telegram")
+                raise NotSignedIn("You are not logged in to Telegram. Log in with\n  cupea setup telegram")
             if row is None:
-                raise NoRoute("Nothing to copy yet. Pick From and To with\n  copea setup channels")
+                raise NoRoute("Nothing to copy yet. Pick From and To with\n  cupea setup channels")
             account = account_settings(login)
             return Route(
                 id=row.id,
@@ -45,7 +45,7 @@ def load_route() -> Route:
                 destination=PluginChoice(name=row.destination, settings={**account, "chat": row.chat_id}),
             )
     except OperationalError:
-        raise DatabaseNotReady("The database cannot be read; it may need an update. Run\n  copea setup database") from None
+        raise DatabaseNotReady("The database cannot be read; it may need an update. Run\n  cupea setup database") from None
 
 
 def account_settings(login: TelegramLogin) -> dict[str, object]:

@@ -49,11 +49,11 @@ def test_a_dry_run_prints_sends_nothing_and_leaves_no_trace(
 
 
 def test_what_is_missing_is_said(db: Session) -> None:
-    with pytest.raises(NotSignedIn, match="copea setup telegram"):
+    with pytest.raises(NotSignedIn, match="cupea setup telegram"):
         copier.load_route()
     queries.save_login(db, LOGIN, get_crypto())
     db.commit()
-    with pytest.raises(NoRoute, match="copea setup channels"):
+    with pytest.raises(NoRoute, match="cupea setup channels"):
         copier.load_route()
 
 

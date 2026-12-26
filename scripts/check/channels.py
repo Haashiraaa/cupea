@@ -1,6 +1,6 @@
 """List the channels your account is in, with their ids and what you can do with each.
 
-    copea check channels
+    cupea check channels
 """
 
 from __future__ import annotations

@@ -16,7 +16,7 @@ async def my_channels() -> list[ChannelInfo]:
     with create_session() as session:
         login = queries.stored_login(session, get_crypto())
     if login is None:
-        raise NotSignedIn("You are not logged in to Telegram. Log in with\n  copea setup telegram")
+        raise NotSignedIn("You are not logged in to Telegram. Log in with\n  cupea setup telegram")
     connection = await borrow(login)
     try:
         return list(connection.channels.values())

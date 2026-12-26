@@ -1,6 +1,6 @@
 """Make the database, or bring it up to date after an update.
 
-    copea setup database
+    cupea setup database
 
 Safe to run again: it only adds what is missing. The file is readable by you alone.
 """

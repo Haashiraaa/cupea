@@ -14,7 +14,7 @@ EXAMPLE = Path(__file__).resolve().parents[3] / ".env.example"
 
 
 def test_a_missing_key_says_the_command_that_makes_it() -> None:
-    with pytest.raises(ConfigError, match="copea setup encryption-key"):
+    with pytest.raises(ConfigError, match="cupea setup encryption-key"):
         Settings(encryption_key=" ").require_encryption_key()
 
 

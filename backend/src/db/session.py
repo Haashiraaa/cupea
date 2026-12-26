@@ -44,7 +44,7 @@ def session_factory() -> sessionmaker[Session]:
     url = get_settings().database_url
     file = database_file(url)
     if file is not None and not file.exists():
-        raise DatabaseNotReady(f"There is no database at {file} yet. Make it with\n  copea setup database")
+        raise DatabaseNotReady(f"There is no database at {file} yet. Make it with\n  cupea setup database")
     return sessionmaker(bind=make_engine(url), autoflush=False, expire_on_commit=False)
 
 

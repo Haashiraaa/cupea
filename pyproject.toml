@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "copea"
+name = "cupea"
 version = "0.0.0"
 description = "Copies new messages from one Telegram channel to another: a small core with plug-in sources and destinations"
 readme = "README.md"
@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.scripts]
-copea = "scripts.cli:main"        # every script: copea <group> <script> [flags]
+cupea = "scripts.cli:main"        # every script: cupea <group> <script> [flags]
 
 [project.optional-dependencies]
 dev = [

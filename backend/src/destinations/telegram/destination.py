@@ -22,7 +22,7 @@ RETRY_S = 2.0
 
 def send_id(message: Message, chat: int) -> int:
     """The same number every time for the same message going to the same channel (64 bits)."""
-    key = f"copea:{message.chat_id}:{message.id}:{chat}".encode()
+    key = f"cupea:{message.chat_id}:{message.id}:{chat}".encode()
     return int.from_bytes(hashlib.sha256(key).digest()[:8], "big", signed=True)
 
 

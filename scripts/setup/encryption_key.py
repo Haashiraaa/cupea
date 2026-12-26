@@ -1,7 +1,7 @@
 """Make the key that encrypts secrets in the database (your Telegram login) and write it into .env.
 
-    copea setup encryption-key            # adds ENCRYPTION_KEY if it is missing
-    copea setup encryption-key --rotate   # puts a new key first, keeps the old ones
+    cupea setup encryption-key            # adds ENCRYPTION_KEY if it is missing
+    cupea setup encryption-key --rotate   # puts a new key first, keeps the old ones
 
 Keep this key safe and backed up: without it, the stored login can't be read and you have to
 log in again. --rotate keeps the old keys after the new one, so existing secrets still open.

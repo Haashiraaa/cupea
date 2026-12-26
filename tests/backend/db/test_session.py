@@ -15,7 +15,7 @@ from backend.src.exceptions.errors import DatabaseNotReady
 
 def test_a_missing_database_says_how_to_make_it() -> None:
     session_factory.cache_clear()
-    with pytest.raises(DatabaseNotReady, match="copea setup database"):
+    with pytest.raises(DatabaseNotReady, match="cupea setup database"):
         create_session()
 
 

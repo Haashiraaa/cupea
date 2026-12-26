@@ -1,9 +1,9 @@
 """Pick the channels to copy from, and the one to copy to.
 
-    copea setup channels                                      # shows your channels and asks
-    copea setup channels --from -1001234 --from -1005678 --to -1009999
+    cupea setup channels                                      # shows your channels and asks
+    cupea setup channels --from -1001234 --from -1005678 --to -1009999
 
-Running it again replaces the choice. A running `copea jobs copy` has to be restarted to notice.
+Running it again replaces the choice. A running `cupea jobs copy` has to be restarted to notice.
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     with create_session() as session:
         queries.save_route(session, sources, to, PLUGIN)
         session.commit()
-    print(f"From: {', '.join(c.title for c in sources)}\nTo:   {to.title}\nstart with: copea jobs copy")
+    print(f"From: {', '.join(c.title for c in sources)}\nTo:   {to.title}\nstart with: cupea jobs copy")
     return 0
 
 

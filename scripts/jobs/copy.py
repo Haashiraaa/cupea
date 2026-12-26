@@ -1,7 +1,7 @@
 """Copy new messages from From to To, until you stop it with Ctrl+C.
 
-    copea jobs copy             # copies
-    copea jobs copy --dry-run   # prints what would be copied, and sends nothing
+    cupea jobs copy             # copies
+    cupea jobs copy --dry-run   # prints what would be copied, and sends nothing
 """
 
 from __future__ import annotations

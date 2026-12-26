@@ -16,7 +16,7 @@ def test_the_login_comes_back_and_is_unreadable_in_the_file(db: Session, databas
     queries.save_login(db, LOGIN, get_crypto())
     db.commit()
     assert queries.stored_login(db, get_crypto()) == LOGIN
-    raw = b"".join(f.read_bytes() for f in database.parent.glob("copea_test*"))
+    raw = b"".join(f.read_bytes() for f in database.parent.glob("cupea_test*"))
     assert b"telegram_logins" in raw
     assert b"the-session" not in raw and b"the-hash" not in raw
 

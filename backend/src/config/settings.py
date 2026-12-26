@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    database_url: str = "sqlite:///data/copea.db"
+    database_url: str = "sqlite:///data/cupea.db"
     encryption_key: str = ""  # Fernet keys, newest first: "new,old"
     max_message_age_seconds: int = Field(default=60, ge=5, le=3600)
 
@@ -27,7 +27,7 @@ class Settings(BaseSettings):
         if not self.encryption_key.strip():
             raise ConfigError(
                 "ENCRYPTION_KEY is not set. Write one into .env with\n"
-                "  copea setup encryption-key"
+                "  cupea setup encryption-key"
             )
         return self.encryption_key
 

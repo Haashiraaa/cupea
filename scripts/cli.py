@@ -1,10 +1,10 @@
-"""The `copea` command: one short way to run every script.
+"""The `cupea` command: one short way to run every script.
 
-    copea                                  # the groups
-    copea setup                            # the scripts in a group, one line each
-    copea setup channels                   # run one
-    copea jobs copy --dry-run              # flags go straight to the script
-    copea setup channels -h                # that script's own help
+    cupea                                  # the groups
+    cupea setup                            # the scripts in a group, one line each
+    cupea setup channels                   # run one
+    cupea jobs copy --dry-run              # flags go straight to the script
+    cupea setup channels -h                # that script's own help
 
 A script is any module in scripts/<group>/ whose name does not start with "_"; dashes and
 underscores in its name are the same thing. Adding a file to a group folder is all it takes to
@@ -21,10 +21,10 @@ import runpy
 import sys
 from pathlib import Path
 
-from backend.src.exceptions.errors import CopeaError
+from backend.src.exceptions.errors import CupeaError
 
 SCRIPTS = Path(__file__).resolve().parent
-# the order `copea` lists them in: roughly the order a server meets them
+# the order `cupea` lists them in: roughly the order a server meets them
 GROUPS = ("setup", "check", "jobs")
 
 
@@ -60,28 +60,28 @@ def module_file(module: str) -> Path:
 
 
 def list_groups() -> str:
-    lines = ["usage: copea <group> <script> [flags]", ""]
+    lines = ["usage: cupea <group> <script> [flags]", ""]
     width = max(len(g) for g in GROUPS)
     for group in GROUPS:
         lines.append(f"  {group:<{width}}  {summary(SCRIPTS / group / '__init__.py')}")
-    lines += ["", "copea <group> lists the scripts in a group."]
+    lines += ["", "cupea <group> lists the scripts in a group."]
     return "\n".join(lines)
 
 
 def list_scripts(group: str) -> str:
     scripts = scripts_in(group)
-    lines = [f"usage: copea {group} <script> [flags]", ""]
+    lines = [f"usage: cupea {group} <script> [flags]", ""]
     width = max((len(name) for name in scripts), default=0)
     for name, module in scripts.items():
         lines.append(f"  {name:<{width}}  {summary(module_file(module))}")
-    lines += ["", f"copea {group} <script> -h shows a script's own help."]
+    lines += ["", f"cupea {group} <script> -h shows a script's own help."]
     return "\n".join(lines)
 
 
 def unknown(kind: str, given: str, known: list[str]) -> str:
     close = difflib.get_close_matches(given, known, n=1)
     hint = f" Did you mean {close[0]!r}?" if close else ""
-    return f"copea: no {kind} named {given!r}.{hint} Known: {', '.join(known)}"
+    return f"cupea: no {kind} named {given!r}.{hint} Known: {', '.join(known)}"
 
 
 def run_script(module: str) -> int:
@@ -94,8 +94,8 @@ def run_script(module: str) -> int:
             return code or 0
         print(code, file=sys.stderr)
         return 1
-    except CopeaError as exc:  # says what to do itself, so no traceback
-        print(f"copea: {exc}", file=sys.stderr)
+    except CupeaError as exc:  # says what to do itself, so no traceback
+        print(f"cupea: {exc}", file=sys.stderr)
         return 1
     except (KeyboardInterrupt, EOFError):
         return 130
@@ -120,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
         print(unknown(f"{group} script", name, list(scripts)), file=sys.stderr)
         return 2
     # the script sees its own flags, and argparse names it the way it was typed
-    sys.argv = [f"copea {group} {name}", *args[2:]]
+    sys.argv = [f"cupea {group} {name}", *args[2:]]
     return run_script(scripts[name])
 
 

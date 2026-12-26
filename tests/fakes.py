@@ -42,7 +42,7 @@ def event(id: int = 1, chat_id: int = PREMIUM, text: str = "LONG BTC", out: bool
 
 
 class FakeClient:
-    """The parts of TelegramClient that Copea uses."""
+    """The parts of TelegramClient that Cupea uses."""
 
     def __init__(self, dialogs: list[SimpleNamespace] | None = None) -> None:
         self.dialogs = dialogs if dialogs is not None else [

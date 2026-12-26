@@ -34,7 +34,7 @@ def test_telethon_never_waits_by_itself(fake: FakeClient) -> None:
 
 
 def test_not_logged_in(fake: FakeClient) -> None:
-    with pytest.raises(NotSignedIn, match="copea setup telegram"):
+    with pytest.raises(NotSignedIn, match="cupea setup telegram"):
         asyncio.run(borrow(LOGIN.model_copy(update={"session": SecretStr("")})))
     fake.authorized = False
     with pytest.raises(NotSignedIn, match="no longer accepts"):

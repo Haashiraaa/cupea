@@ -41,7 +41,7 @@ def find(channels: dict[int, ChannelInfo], chat_id: int) -> ChannelInfo:
 def check_source(channel: ChannelInfo) -> None:
     if channel.protected:
         raise ChannelError(
-            f"The owner of {channel.title!r} has turned copying off, so Copea does not copy from it. "
+            f"The owner of {channel.title!r} has turned copying off, so Cupea does not copy from it. "
             "Ask the owner to allow saving content."
         )
 

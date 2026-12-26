@@ -1,4 +1,4 @@
-"""Every custom error in Copea. Catch CopeaError to catch them all.
+"""Every custom error in Cupea. Catch CupeaError to catch them all.
 
 Each one also subclasses the built-in error it replaces, so `except KeyError` and the like
 keep working. A message says what is wrong and what to do, and never holds a secret.
@@ -7,18 +7,18 @@ keep working. A message says what is wrong and what to do, and never holds a sec
 from __future__ import annotations
 
 
-class CopeaError(Exception):
-    """Base of every Copea error."""
+class CupeaError(Exception):
+    """Base of every Cupea error."""
 
 
 # --------------------------------------------------------------------------------------
 # Settings
 # --------------------------------------------------------------------------------------
-class ConfigError(CopeaError, RuntimeError):
+class ConfigError(CupeaError, RuntimeError):
     """A required setting is missing or wrong."""
 
 
-class EncryptionError(CopeaError):
+class EncryptionError(CupeaError):
     """A secret could not be encrypted or decrypted (missing or wrong ENCRYPTION_KEY).
     Its message never includes the secret."""
 
@@ -34,7 +34,7 @@ class NoRoute(ConfigError):
 # --------------------------------------------------------------------------------------
 # Plug-ins
 # --------------------------------------------------------------------------------------
-class PluginError(CopeaError):
+class PluginError(CupeaError):
     """A plug-in is defined or picked wrongly."""
 
 
@@ -52,11 +52,11 @@ class UnknownPlugin(PluginError, KeyError):
 # --------------------------------------------------------------------------------------
 # Reading and sending
 # --------------------------------------------------------------------------------------
-class SourceError(CopeaError, RuntimeError):
+class SourceError(CupeaError, RuntimeError):
     """Messages cannot be read."""
 
 
-class DestinationError(CopeaError, RuntimeError):
+class DestinationError(CupeaError, RuntimeError):
     """A message cannot be delivered, and trying again would not help."""
 
 
@@ -75,9 +75,9 @@ class NotSignedIn(SourceError):
     """There is no Telegram login, or Telegram no longer accepts it."""
 
 
-class LoginFailed(CopeaError):
+class LoginFailed(CupeaError):
     """Telegram refused the login details."""
 
 
-class ChannelError(CopeaError, ValueError):
+class ChannelError(CupeaError, ValueError):
     """A channel cannot be used as From or To."""

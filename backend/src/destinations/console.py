@@ -1,4 +1,4 @@
-"""Prints messages on the terminal instead of sending them: `copea jobs copy --dry-run`."""
+"""Prints messages on the terminal instead of sending them: `cupea jobs copy --dry-run`."""
 
 from __future__ import annotations
 
