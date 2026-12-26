@@ -1,5 +1,12 @@
-# Copea
+# Cupea
 
-Follow my project rule, all of it: @PROJECT-RULE.md
+Follow my project rule, all of it. It lives in its own repo, and this one keeps no copy, so that you always
+work from the newest version. Before any other work, get it and read `PROJECT-RULE.md` in full:
 
-What is particular to Copea is in README.md and docs/.
+```bash
+git -C ../project-rule pull --ff-only || git clone https://github.com/haashiraaa/project-rule.git ../project-rule
+```
+
+If you cannot reach it, say so before you go on. Do not guess what it says.
+
+What is particular to Cupea is in README.md and docs/.
