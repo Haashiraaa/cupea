@@ -17,7 +17,7 @@ development tools). Use the Telegram account that is in the channel you copy fro
 in the channel you copy to.
 
 ```bash
-git clone https://github.com/haashiraaa/copea.git cupea
+git clone https://github.com/haashiraaa/cupea.git
 cd cupea
 python3 -m venv .venv
 source .venv/bin/activate
@@ -73,7 +73,8 @@ Settings are explained in [.env.example](.env.example).
 
 ## How it is built
 
-A small core with plug-ins around it. [PROJECT-RULE.md](PROJECT-RULE.md) is the rule it follows, and
+A small core with plug-ins around it. It follows my
+[project rule](https://github.com/haashiraaa/project-rule), and
 [docs/architecture.md](docs/architecture.md) says how a message travels and how to add a plug-in.
 
 ```
