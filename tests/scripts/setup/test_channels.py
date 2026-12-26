@@ -31,7 +31,7 @@ def typing(monkeypatch: pytest.MonkeyPatch, *answers: str) -> Callable[..., str]
 
 
 def stored(db: Session) -> tuple[list[int], int]:
-    route = queries.stored_route(db)
+    route = queries.stored_route(db, None)
     assert route is not None
     return [s.chat_id for s in route.sources], route.chat_id
 
@@ -51,7 +51,7 @@ def test_by_id(db: Session) -> None:
 def test_a_locked_channel_cannot_be_forced_by_id(db: Session) -> None:
     with pytest.raises(ChannelError, match="turned copying off"):
         channels.main(["--from", "-1003", "--to", str(OWN)])
-    assert queries.stored_route(db) is None
+    assert queries.stored_route(db, None) is None
 
 
 @pytest.mark.parametrize("answer", ["", "0", "9", "x", "-1"])

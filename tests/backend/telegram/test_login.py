@@ -4,50 +4,23 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable, Iterator
-from types import SimpleNamespace
 
 import pytest
 from telethon.errors import (
     ApiIdInvalidError,
     FloodWaitError,
-    PasswordHashInvalidError,
-    PhoneCodeInvalidError,
-    SessionPasswordNeededError,
 )
 
 from backend.src.exceptions.errors import LoginFailed
 from backend.src.schemas import TelegramLogin
 from backend.src.telegram import login as module
-from tests.fakes import LOGIN, FakeClient
-
-
-class LoginClient(FakeClient):
-    session = SimpleNamespace(save=lambda: "new-session")
-    code, password = "12345", None
-    logged_out = False
-    refuse: Exception | None = None
-
-    async def send_code_request(self, phone: str) -> None:
-        if self.refuse:
-            raise self.refuse
-
-    async def sign_in(self, phone: str | None = None, code: str | None = None, *, password: str | None = None) -> None:
-        if password is not None:
-            if password != self.password:
-                raise PasswordHashInvalidError(None)
-        elif code != self.code:
-            raise PhoneCodeInvalidError(None)
-        elif self.password:
-            raise SessionPasswordNeededError(None)
-
-    async def log_out(self) -> None:
-        self.logged_out = True
+from tests.fakes import LOGIN, LoginClient
 
 
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> LoginClient:
     fake = LoginClient()
-    monkeypatch.setattr(module, "make_client", lambda login: fake)
+    monkeypatch.setattr(module, "make_client", lambda login, updates=True: fake)
     return fake
 
 

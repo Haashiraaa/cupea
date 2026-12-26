@@ -29,7 +29,7 @@ def test_a_login_is_stored_and_no_secret_is_shown(
     answer(monkeypatch, "1")
     monkeypatch.setattr(telegram, "log_in", log_in)
     assert telegram.main([]) == 0
-    assert queries.stored_login(db, get_crypto()) == LOGIN
+    assert queries.stored_login(db, None, get_crypto()) == LOGIN
     assert "the-" not in "".join(capsys.readouterr())
 
 
@@ -46,8 +46,8 @@ def test_remove_logs_out_and_deletes(db: Session, monkeypatch: pytest.MonkeyPatc
         ended.append(login)
 
     monkeypatch.setattr(telegram, "log_out", log_out)
-    queries.save_login(db, LOGIN, get_crypto())
+    queries.save_login(db, None, LOGIN, get_crypto())
     db.commit()
     assert telegram.main(["--remove"]) == 0
     assert ended == [LOGIN]
-    assert queries.stored_login(db, get_crypto()) is None
+    assert queries.stored_login(db, None, get_crypto()) is None

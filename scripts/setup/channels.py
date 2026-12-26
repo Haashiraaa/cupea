@@ -3,7 +3,7 @@
     cupea setup channels                                      # shows your channels and asks
     cupea setup channels --from -1001234 --from -1005678 --to -1009999
 
-Running it again replaces the choice. A running `cupea jobs copy` has to be restarted to notice.
+Running it again replaces the choice. A running `cupea jobs copy` follows within seconds.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         sources, to = ask(channels)
     check_route(sources, to)
     with create_session() as session:
-        queries.save_route(session, sources, to, PLUGIN)
+        queries.switch(queries.save_route(session, None, sources, to, PLUGIN), on=True)
         session.commit()
     print(f"From: {', '.join(c.title for c in sources)}\nTo:   {to.title}\nstart with: cupea jobs copy")
     return 0

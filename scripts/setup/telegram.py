@@ -42,7 +42,7 @@ def add() -> int:
             ask_code=lambda: input("Code from Telegram: ").strip(),
             ask_password=lambda: getpass("Two-step password (hidden): "),
         ))
-        queries.save_login(session, login, crypto)
+        queries.save_login(session, None, login, crypto)
         session.commit()
     print("logged in. Next: cupea setup channels")
     return 0
@@ -50,12 +50,12 @@ def add() -> int:
 
 def remove() -> int:
     with create_session() as session:
-        login = queries.stored_login(session, get_crypto())
+        login = queries.stored_login(session, None, get_crypto())
         if login is None:
             print("there is no login to remove")
             return 0
         asyncio.run(log_out(login))
-        queries.remove_login(session)
+        queries.remove_login(session, None)
         session.commit()
     print("logged out, and the login is deleted")
     return 0
