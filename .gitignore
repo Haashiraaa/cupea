@@ -1,0 +1,32 @@
+# Secrets: never commit these
+.env
+*.env
+!.env.example
+*.session
+
+# Local databases and logs
+data/
+*.db
+*.db-*
+*.sqlite3
+logs/
+*.log
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
