@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copea"
+version = "0.0.0"
+description = "Copies new messages from one Telegram channel to another: a small core with plug-in sources and destinations"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "telethon==1.46.0",           # Telegram, through your own login
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",  # settings from environment variables and .env
+    "python-dotenv==1.2.4",       # the setup scripts read .env
+    "sqlalchemy==2.1.5",
+    "alembic==1.20.0",
+    "cryptography==51.0.1",       # encrypts the Telegram login in the database (Fernet)
+    "haashi==1.8.1",              # shared logger, error log, atomic file writes (our own toolkit)
+]
+
+[project.scripts]
+copea = "scripts.cli:main"        # every script: copea <group> <script> [flags]
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.17.1",
+    "pyright==1.1.414",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "pytest-xdist==3.8.0",        # `pytest -n auto`: runs the tests on every CPU core
+]
+
+[tool.setuptools.packages.find]
+include = ["backend*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C90", "PLR0912", "PLR0915", "ANN", "FA"]
+ignore = ["B008", "E501"]
+
+# Keep functions compact: split long logic into small named helpers.
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-branches = 8
+max-statements = 25
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "scripts"]
+known-third-party = ["alembic"]
+# every module starts with this import (I002); __init__ files are exempt below
+required-imports = ["from __future__ import annotations"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["I002"]
+
+[tool.pyright]
+include = ["backend", "scripts", "tests", "alembic"]
+exclude = ["**/__pycache__"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
