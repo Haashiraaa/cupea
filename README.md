@@ -1,4 +1,9 @@
-# Cupea
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/name-on-dark.svg">
+    <img src="docs/logo/name-on-light.svg" alt="Cupea" height="80">
+  </picture>
+</h1>
 
 Copies new messages from Telegram channels you follow into a channel of your own.
 
