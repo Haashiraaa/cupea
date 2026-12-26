@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cupea"
-version = "0.1.0"
+version = "0.1.1"
 description = "Copies new messages from one Telegram channel to another: a small core with plug-in sources and destinations"
 readme = "README.md"
 license = "Apache-2.0"

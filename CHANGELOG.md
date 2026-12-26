@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Haashiraaa/cupea/compare/cupea-v0.1.0...cupea-v0.1.1) (2026-12-26)
+
+
+### Documentation
+
+* add the Cupea logo ([#2](https://github.com/Haashiraaa/cupea/issues/2)) ([d2b7332](https://github.com/Haashiraaa/cupea/commit/d2b7332ecad905e5b5e725bad7bb3e6ec78d1602))
+
 ## 0.1.0 (2026-12-26)
 
 
