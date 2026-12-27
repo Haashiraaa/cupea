@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/Haashiraaa/cupea/compare/cupea-v0.11.0...cupea-v0.11.1) (2026-12-27)
+
+
+### Bug fixes
+
+* first screens fit every phone, and the bot is whole ([#32](https://github.com/Haashiraaa/cupea/issues/32)) ([cf5d418](https://github.com/Haashiraaa/cupea/commit/cf5d41888c90efa65631fe43caa09694d9222ada))
+
 ## [0.11.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.10.0...cupea-v0.11.0) (2026-12-27)
 
 
