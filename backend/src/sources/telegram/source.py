@@ -67,4 +67,4 @@ class TelegramSource(Source):
         if is_protected(event):
             logger.warning(f"message {event.message.id} from {event.chat_id}: skipped, the owner has turned copying off")
             return None
-        return Message(event.chat_id, event.message.id, event.message.message or "", event.message.date)
+        return Message(event.chat_id, event.message.id, event.message.message or "", event.message.date, self.name)

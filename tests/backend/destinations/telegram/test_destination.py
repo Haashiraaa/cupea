@@ -5,7 +5,13 @@ from __future__ import annotations
 import asyncio
 
 import pytest
-from telethon.errors import ChatWriteForbiddenError, FloodWaitError, RandomIdDuplicateError
+from telethon.errors import (
+    ChatForwardsRestrictedError,
+    ChatWriteForbiddenError,
+    FloodWaitError,
+    RandomIdDuplicateError,
+)
+from telethon.tl.functions.messages import ForwardMessagesRequest
 
 from backend.src.destinations import TelegramDestination
 from backend.src.destinations.telegram.destination import send_id
@@ -26,8 +32,17 @@ def send(*messages: object, chat: int = OWN) -> None:
     asyncio.run(go())
 
 
-def test_the_text_is_posted_exactly_as_it_is(fake: FakeClient) -> None:
-    send(message(text="**LONG** _BTC_ <b>"))
+def test_telegram_copies_its_own_message_whole_and_names_no_author(fake: FakeClient) -> None:
+    send(message(7, text=""))  # a picture, say: what is in it does not matter
+    [request] = fake.requests
+    assert isinstance(request, ForwardMessagesRequest)
+    assert (request.from_peer, request.id, request.to_peer) == (PREMIUM, [7], OWN)
+    assert request.drop_author and not request.drop_media_captions
+    assert request.random_id == [send_id(message(7), OWN)]
+
+
+def test_text_from_elsewhere_is_posted_exactly_as_it_is(fake: FakeClient) -> None:
+    send(message(text="**LONG** _BTC_ <b>", source="rss"))
     [request] = fake.requests
     assert (request.peer, request.message, request.entities) == (OWN, "**LONG** _BTC_ <b>", None)
 
@@ -53,9 +68,10 @@ def test_worth_trying_again(fake: FakeClient, error: Exception, wait: float) -> 
     assert busy.value.wait == wait
 
 
-def test_not_worth_trying_again(fake: FakeClient) -> None:
-    fake.errors = [ChatWriteForbiddenError(None)]
-    with pytest.raises(DestinationError, match="ChatWriteForbiddenError") as refused:
+@pytest.mark.parametrize("error", [ChatWriteForbiddenError(None), ChatForwardsRestrictedError(None)])
+def test_not_worth_trying_again(fake: FakeClient, error: Exception) -> None:
+    fake.errors = [error]
+    with pytest.raises(DestinationError, match=type(error).__name__) as refused:
         send(message())
     assert not isinstance(refused.value, DestinationBusy)
 

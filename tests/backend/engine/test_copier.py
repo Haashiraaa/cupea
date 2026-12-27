@@ -70,11 +70,8 @@ def test_the_same_message_is_copied_once() -> None:
     assert len(world.box.sent) == 1
 
 
-@pytest.mark.parametrize("text", ["", " \n"])
-def test_a_message_without_text_is_skipped(text: str) -> None:
-    world = World()
-    assert world.handle(message(text=text)) is Outcome.EMPTY
-    assert not world.box.sent
+def test_a_picture_without_a_caption_is_passed_on() -> None:
+    assert World().handle(message(text="")) is Outcome.COPIED
 
 
 @pytest.mark.parametrize(("age", "outcome"), [(60, Outcome.COPIED), (61, Outcome.OLD)])

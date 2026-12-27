@@ -69,6 +69,8 @@ Settings are explained in [.env.example](.env.example).
 
 ## What it promises
 
+- **Exactly the same.** Bold text, links, emoji, pictures and files stay as they were. Only the time and the
+  channel differ, and it does not say "forwarded from".
 - **Never late.** A message older than 60 seconds is dropped (`MAX_MESSAGE_AGE_SECONDS`). A copy gets
   a new time on Telegram, so an old trading signal would look new.
 - **Never twice.** A message is marked as seen before it is sent. If Cupea crashes in between, that
@@ -81,8 +83,7 @@ Settings are explained in [.env.example](.env.example).
 
 ## What it does not do yet
 
-- Text and captions only. Pictures, files, bold text and hidden links are left out; so are messages
-  with no text.
+- Several pictures posted together arrive one by one.
 - Edits and deletions in From are not repeated in To.
 - Messages posted while Cupea is off, or cut off for longer than the age limit, are not copied.
 - One Telegram login and one route for each account, and one for the terminal.
