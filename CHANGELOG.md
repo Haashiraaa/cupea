@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/Haashiraaa/cupea/compare/cupea-v0.2.0...cupea-v0.2.1) (2026-12-27)
+
+
+### Bug fixes
+
+* list channels when the account is in a Telegram community ([#8](https://github.com/Haashiraaa/cupea/issues/8)) ([44eb9e0](https://github.com/Haashiraaa/cupea/commit/44eb9e0db74b9a5501bcf1e08f671bc3cc3b62ea))
+
 ## [0.2.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.1.2...cupea-v0.2.0) (2026-12-27)
 
 
