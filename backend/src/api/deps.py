@@ -18,7 +18,7 @@ from backend.src.security.crypto import get_crypto
 from backend.src.security.tokens import decode_access_token
 from backend.src.telegram.login import log_out
 
-_bearer = HTTPBearer(auto_error=False)
+bearer = HTTPBearer(auto_error=False)
 
 UNAUTHORIZED = HTTPException(
     status.HTTP_401_UNAUTHORIZED, "Not signed in", headers={"WWW-Authenticate": "Bearer"}
@@ -44,7 +44,7 @@ def request_token(request: Request, creds: HTTPAuthorizationCredentials | None) 
 
 def get_current_user(
     request: Request,
-    creds: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer),
     db: Session = Depends(get_db),
 ) -> User:
     claims = decode_access_token(request_token(request, creds))

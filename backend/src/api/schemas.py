@@ -137,6 +137,7 @@ class RouteOut(BaseModel):
     state: RouteState
     note: str | None  # why it is not copying
     last_copied_at: datetime | None
+    copied: int  # messages since the start; the app shows how many came since it last looked
 
     @classmethod
     def of(cls, row: RouteRow, now: datetime) -> Self:
@@ -144,6 +145,7 @@ class RouteOut(BaseModel):
             sources=[PickedOut(id=s.chat_id, title=s.title) for s in row.sources],
             destination=PickedOut(id=row.chat_id, title=row.title),
             enabled=row.enabled, state=state_now(row, now), note=row.note, last_copied_at=row.last_copied_at,
+            copied=row.copied,
         )
 
 

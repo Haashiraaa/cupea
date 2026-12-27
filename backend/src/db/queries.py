@@ -152,7 +152,7 @@ def record_alive(session: Session, route_ids: Collection[int]) -> None:
 
 
 def record_copy(session: Session, route_id: int, at: datetime) -> None:
-    session.execute(update(RouteRow).where(RouteRow.id == route_id).values(last_copied_at=at))
+    session.execute(update(RouteRow).where(RouteRow.id == route_id).values(last_copied_at=at, copied=RouteRow.copied + 1))
 
 
 def claim(session: Session, route_id: int, message: Message) -> bool:

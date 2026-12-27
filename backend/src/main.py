@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from backend.src.api.deps import get_db
-from backend.src.api.routes import auth, copying, telegram
+from backend.src.api.routes import auth, copying, live, telegram
 from backend.src.api.schemas import HealthOut
 from backend.src.api.web import WEB_DIR, add_screens
 from backend.src.config import get_settings
@@ -44,7 +44,7 @@ def create_app(web_dir: Path = WEB_DIR) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    for router in (auth.router, telegram.router, copying.router):
+    for router in (auth.router, telegram.router, copying.router, live.router):
         app.include_router(router, prefix="/api")
     app.add_api_route("/api/health", health, methods=["GET"])
     app.add_api_route("/get", get_page, methods=["GET"], include_in_schema=False)
