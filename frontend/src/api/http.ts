@@ -1,5 +1,8 @@
-// Every call to the server goes through here. The login is a cookie that scripts cannot read, and
-// the X-Cupea-Client header proves that a request came from this page and not from another site.
+// Every call to the server goes through here. In a browser the login is a cookie that scripts cannot
+// read, and the X-Cupea-Client header proves that a request came from this page and not from another
+// site. The Android app sends the token it keeps (see app/session.ts), to the server that was picked.
+
+import { inApp, session } from "@/app/session";
 
 export class ApiError extends Error {
   constructor(
@@ -16,11 +19,13 @@ type Method = "GET" | "POST" | "PUT" | "DELETE";
 type Problem = { detail?: unknown; fields?: { field: string; message: string }[] };
 
 export async function api<T = void>(method: Method, path: string, body?: unknown): Promise<T> {
-  const headers: Record<string, string> = { "X-Cupea-Client": "web" };
+  const headers: Record<string, string> = {};
+  if (!inApp) headers["X-Cupea-Client"] = "web";
+  if (session.token) headers.Authorization = `Bearer ${session.token}`;
   if (body !== undefined) headers["Content-Type"] = "application/json";
   let answer: Response;
   try {
-    answer = await fetch(`/api${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    answer = await fetch(`${session.server}/api${path}`, { method, credentials: inApp ? "omit" : "same-origin", headers, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, "Cannot reach the server. Check your connection.");
   }

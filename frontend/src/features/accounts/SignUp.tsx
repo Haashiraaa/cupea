@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { api } from "@/api/http";
 import { signedIn } from "@/api/queries";
-import type { User } from "@/api/types";
+import type { SignedIn } from "@/api/types";
 import { Button, Field, fieldProblems, Form, Problem, Sheet, TextLink } from "@/components/ui";
 import { latestBirthday } from "@/lib/dates";
 import { goInstead } from "@/lib/nav";
@@ -11,9 +11,9 @@ type Values = Record<"first_name" | "last_name" | "email" | "username" | "date_o
 
 export function SignUp() {
   const send = useMutation({
-    mutationFn: (values: Values) => api<{ user: User }>("POST", "/auth/register", values),
-    onSuccess: ({ user }) => {
-      signedIn(user);
+    mutationFn: (values: Values) => api<SignedIn>("POST", "/auth/register", values),
+    onSuccess: async (answer) => {
+      await signedIn(answer);
       goInstead("/");
     },
   });

@@ -54,3 +54,49 @@ jobs:
         env:
           TAG: ${{ needs.release-please.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
+
+  # The Android app, signed. Its key is made once with `cupea setup android-key` (docs/android.md).
+  android:
+    needs: release-please
+    if: needs.release-please.outputs.created == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TAG: ${{ needs.release-please.outputs.tag }}
+      KEY: ${{ secrets.ANDROID_KEY }}
+    steps:
+      - if: env.KEY == ''
+        run: echo "::warning::No Android app in this release, because the secret ANDROID_KEY is not set. See docs/android.md"
+      - if: env.KEY != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag }}
+      - if: env.KEY != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: env.KEY != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - if: env.KEY != ''
+        name: Screens
+        run: npm ci && npm run build && npx cap sync android
+        working-directory: frontend
+      - if: env.KEY != ''
+        name: Signed app
+        run: |
+          (umask 077 && base64 -d <<<"$KEY" > "$CUPEA_KEY_FILE")
+          ./gradlew --no-daemon assembleRelease -PcupeaVersion="${TAG#cupea-v}"
+          rm "$CUPEA_KEY_FILE"
+          "$ANDROID_HOME"/build-tools/36.*/apksigner verify app/build/outputs/apk/release/app-release.apk
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/cupea.apk"
+        working-directory: frontend/android
+        env:
+          CUPEA_KEY_FILE: ${{ runner.temp }}/key.p12
+          CUPEA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - if: env.KEY != ''
+        run: gh release upload "$TAG" "$RUNNER_TEMP/cupea.apk" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
