@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.5.0...cupea-v0.6.0) (2026-12-27)
+
+
+### Features
+
+* SIGNUP_LIMIT says how many accounts there may be ([#18](https://github.com/Haashiraaa/cupea/issues/18)) ([ef3963e](https://github.com/Haashiraaa/cupea/commit/ef3963e1f19011e5be2502a032047c3cf6c175f4))
+
 ## [0.5.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.4.0...cupea-v0.5.0) (2026-12-27)
 
 
