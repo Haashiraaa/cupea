@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.1.2...cupea-v0.2.0) (2026-12-27)
+
+
+### Features
+
+* API with accounts, Telegram login over the API, and copying for every account ([#7](https://github.com/Haashiraaa/cupea/issues/7)) ([dee569c](https://github.com/Haashiraaa/cupea/commit/dee569cd1dca49b8065d4aa205c712fddf2953a6))
+
 ## [0.1.2](https://github.com/Haashiraaa/cupea/compare/cupea-v0.1.1...cupea-v0.1.2) (2026-12-26)
 
 
