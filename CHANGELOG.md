@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.4.0...cupea-v0.5.0) (2026-12-27)
+
+
+### Features
+
+* the app's screens, and ~/deploy.sh ([#16](https://github.com/Haashiraaa/cupea/issues/16)) ([6f5958c](https://github.com/Haashiraaa/cupea/commit/6f5958ca5ec62d2450b9379fdb19aeed13a39b3f))
+
 ## [0.4.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.3.0...cupea-v0.4.0) (2026-12-27)
 
 
