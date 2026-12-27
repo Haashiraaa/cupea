@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.10.0...cupea-v0.11.0) (2026-12-27)
+
+
+### Features
+
+* the server tells the app at once, and every message has its card ([#30](https://github.com/Haashiraaa/cupea/issues/30)) ([17f9770](https://github.com/Haashiraaa/cupea/commit/17f97709858affc0ef8249e748df677488e4e342))
+
 ## [0.10.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.9.0...cupea-v0.10.0) (2026-12-27)
 
 
