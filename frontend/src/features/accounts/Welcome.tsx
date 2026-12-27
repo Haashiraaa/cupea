@@ -4,12 +4,14 @@ import { healthQuery } from "@/api/queries";
 import { inApp, session } from "@/app/session";
 import { Bot } from "@/components/Bot";
 import name from "@/components/name.svg";
-import { LinkButton, TextLink } from "@/components/ui";
+import { LinkButton } from "@/components/ui";
+import { Update } from "@/features/app/Update";
 
 export function Welcome() {
   const open = useQuery(healthQuery).data?.sign_up_open;
   return (
-    <main className="flex min-h-dvh flex-col bg-blue">
+    <main className="relative flex min-h-dvh flex-col bg-blue">
+      <div className="absolute top-[calc(1.25rem+env(safe-area-inset-top))] right-5"><Update /></div>
       <div className="flex flex-1 items-end justify-center pt-[calc(3rem+env(safe-area-inset-top))]">
         <Bot className="-mb-8 h-[min(38dvh,20rem)]" />
       </div>
@@ -19,11 +21,9 @@ export function Welcome() {
           <p className="mb-6 text-xl leading-8 text-mist">New messages from the channels you follow, copied into your own.</p>
           {open && <LinkButton to="/sign-up">Create account</LinkButton>}
           <LinkButton to="/log-in" look={open ? "outline" : "solid"}>Log in</LinkButton>
-          {inApp && (
-            <p className="text-center text-[15px] text-mist">
-              {session.server.replace("https://", "")} · <TextLink to="/server">Change</TextLink>
-            </p>
-          )}
+          <a href={inApp ? "#/server" : "#/get"} className="flex h-12 items-center justify-center text-[15px] text-mist">
+            {inApp ? session.server.replace("https://", "") : "Get the app for your phone"}
+          </a>
         </div>
       </div>
     </main>

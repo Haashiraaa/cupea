@@ -4,6 +4,7 @@ import { api } from "@/api/http";
 import { routeQuery } from "@/api/queries";
 import type { Picked, Route } from "@/api/types";
 import { DownIcon, UserIcon } from "@/components/icons";
+import { Update } from "@/features/app/Update";
 import { ago } from "@/lib/dates";
 import type { Path } from "@/lib/nav";
 
@@ -26,7 +27,8 @@ export function Home({ draft }: { draft: Draft }) {
     <main className="flex min-h-dvh flex-col">
       <section className="relative flex flex-1 basis-0 flex-col bg-blue pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-120 flex-1 flex-col">
-          <div className="flex justify-end px-5 pt-5">
+          <div className="flex items-center justify-end gap-2 px-5 pt-5">
+            <Update />
             <a href="#/account" aria-label="Account" className="flex size-12 items-center justify-center rounded-full"><UserIcon /></a>
           </div>
           <Side to="/from" label="From" channels={sources} missing="Pick channels" tone="text-sky" className="pt-2 pb-14" />

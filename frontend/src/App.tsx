@@ -14,6 +14,7 @@ import { DeleteAccount } from "@/features/accounts/DeleteAccount";
 import { LogIn } from "@/features/accounts/LogIn";
 import { SignUp } from "@/features/accounts/SignUp";
 import { Welcome } from "@/features/accounts/Welcome";
+import { Get } from "@/features/app/Get";
 import type { Draft } from "@/features/copying/draft";
 import { Home } from "@/features/copying/Home";
 import { PickFrom, PickTo } from "@/features/copying/Pick";
@@ -35,6 +36,7 @@ export function App() {
       goInstead("/");
     }} />;
   }
+  if (path === "/get" && !inApp) return <Get />;
   return <Screens path={path} />;
 }
 
