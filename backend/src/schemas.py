@@ -20,15 +20,15 @@ class Message:
 
     chat_id: int
     id: int  # grows with every message in a chat
-    text: str
+    text: str  # empty for a picture without a caption
     posted_at: datetime  # with a timezone
+    source: str  # the plug-in it came from; its own destination can copy more than the text
 
 
 class Outcome(StrEnum):
     """What became of a message."""
 
     COPIED = "copied"
-    EMPTY = "skipped, it has no text"
     OLD = "skipped, it is too old"
     SEEN = "skipped, it was already copied"
     FAILED = "not delivered"

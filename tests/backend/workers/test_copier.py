@@ -43,7 +43,7 @@ def run(dry_run: bool = False) -> None:
 def test_messages_arrive_once_even_after_a_restart(ready: FakeClient) -> None:
     run()
     run()
-    assert [r.message for r in ready.requests] == ["LONG BTC", "SHORT ETH"]
+    assert [(r.from_peer, r.id) for r in ready.requests] == [(PREMIUM, [1]), (OTHER, [1])]
     assert ready.listening == [True, True] and not ready.connected  # one connection per run, shared
 
 

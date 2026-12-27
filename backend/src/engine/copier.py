@@ -1,6 +1,6 @@
 """The core: one message in, at most one message out.
 
-A message is copied when it has text, is fresh, and was not seen before. It is marked as seen
+A message is copied when it is fresh and was not seen before. Nothing in it is read or changed. It is marked as seen
 BEFORE it is sent, so a crash in between can lose a message but never send it twice: for a trading
 signal, a second order is worse than a missed one.
 
@@ -56,8 +56,6 @@ class Copier:
 
     def refusal(self, message: Message) -> Outcome | None:
         """Why this message is not copied, or None. Asking also claims the message."""
-        if not message.text.strip():
-            return Outcome.EMPTY
         if not self.is_fresh(message):
             return Outcome.OLD
         return None if self.claim(message) else Outcome.SEEN

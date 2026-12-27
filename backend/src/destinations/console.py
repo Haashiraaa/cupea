@@ -10,4 +10,4 @@ class Console(Destination):
     name = "console"
 
     async def send(self, message: Message) -> None:
-        print(f"--- message {message.id} from {message.chat_id}\n{message.text}\n", flush=True)
+        print(f"--- message {message.id} from {message.chat_id}\n{message.text or '(no text)'}\n", flush=True)

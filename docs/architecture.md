@@ -4,16 +4,15 @@
 
 ```
 source            engine/copier.py                                      destination
-telegram   --->   has text?  fresh?  claim it (mark as seen)   --->     telegram, console
+telegram   --->   fresh?  claim it (mark as seen)   --->                telegram, console
 ```
 
 ## The order matters
 
-1. **Has text?** If not, it is skipped.
-2. **Fresh?** Older than `MAX_MESSAGE_AGE_SECONDS`, it is skipped.
-3. **Claim it.** One database statement moves the channel's last seen id forward. If the id was
+1. **Fresh?** Older than `MAX_MESSAGE_AGE_SECONDS`, it is skipped.
+2. **Claim it.** One database statement moves the channel's last seen id forward. If the id was
    already reached, the message is skipped. Two processes can never both claim a message.
-4. **Send it.** If the destination says it is busy, the core waits as long as it was asked to and
+3. **Send it.** If the destination says it is busy, the core waits as long as it was asked to and
    tries again, but only while the message will still be fresh.
 
 The claim comes before the send, so a crash loses a message and never repeats one.
@@ -21,6 +20,8 @@ The claim comes before the send, so a crash loses a message and never repeats on
 ## Telegram
 
 - Source and destination use one login, so they share one connection (`telegram/client.py`).
+- Telegram makes the copy itself (`ForwardMessagesRequest` without the author). Cupea only names the
+  message, so nothing is read, changed or downloaded, and it is one short request whatever is in it.
 - Posts made by your own account in a From channel are copied too.
 - Each copy is sent with an id worked out from the original. If a try did arrive but its answer was
   lost, Telegram refuses the next try, and Cupea counts it as delivered.

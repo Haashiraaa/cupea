@@ -21,8 +21,9 @@ LOGIN = TelegramLogin(api_id=1, api_hash=SecretStr("the-hash"), session=SecretSt
 PREMIUM, OTHER, OWN = -1001, -1002, -1009
 
 
-def message(id: int = 1, chat_id: int = PREMIUM, text: str = "LONG BTC", at: datetime = NOW) -> Message:
-    return Message(chat_id=chat_id, id=id, text=text, posted_at=at)
+def message(id: int = 1, chat_id: int = PREMIUM, text: str = "LONG BTC", at: datetime = NOW,
+            source: str = "telegram") -> Message:
+    return Message(chat_id=chat_id, id=id, text=text, posted_at=at, source=source)
 
 
 def info(id: int, title: str = "", protected: bool = False, can_post: bool = False) -> ChannelInfo:
