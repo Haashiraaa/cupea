@@ -1,13 +1,14 @@
 // The small parts every screen is made of.
 
-import { useId, useState, type ComponentProps, type ReactNode } from "react";
+import { useId, useState, type ComponentProps, type ReactNode, type SyntheticEvent } from "react";
 
 import { ApiError } from "@/api/http";
 import type { Path } from "@/lib/nav";
 
+import { PeekingBot } from "./Bot";
 import { BackIcon } from "./icons";
 
-const PILL = "flex h-15 w-full flex-none items-center justify-center rounded-full px-6 text-lg font-bold transition-opacity disabled:opacity-50";
+const PILL = "flex h-15 w-full flex-none items-center justify-center rounded-full px-6 text-lg font-bold transition enabled:active:scale-97 disabled:opacity-50";
 const LOOKS = {
   solid: "bg-white text-night hover:opacity-90",
   outline: "border border-line text-white hover:bg-field",
@@ -32,11 +33,18 @@ export function TextLink({ to, children }: { to: Path; children: ReactNode }) {
   return <a href={`#${to}`} className="font-bold text-white underline underline-offset-4">{children}</a>;
 }
 
+const BOTS = { big: "right-6 w-29", small: "right-4 w-20" }; // small: beside a long title
+const LONG = 22; // letters until the bot looks all the way to the right
+
 /** The look of every screen but home: a blue top with the title, and a dark sheet over it. */
-export function Sheet({ title, back, children }: { title: string; back?: Path; children: ReactNode }) {
+export function Sheet({ title, back, bot, children }: { title: string; back?: Path; bot?: keyof typeof BOTS; children: ReactNode }) {
+  const [{ hides, at }, setEyes] = useState({ hides: false, at: 0.5 });
+  const watch = ({ target }: SyntheticEvent) => {
+    if (target instanceof HTMLInputElement) setEyes({ hides: target.type === "password", at: Math.min(target.value.length / LONG, 1) });
+  };
   return (
-    <div className="flex min-h-dvh flex-col bg-blue pt-[env(safe-area-inset-top)]">
-      <header className="mx-auto flex w-full max-w-120 flex-col gap-2 px-3 pt-5 pb-6">
+    <div className="flex min-h-dvh flex-col bg-blue pt-[env(safe-area-inset-top)]" {...(bot && { onFocus: watch, onInput: watch, onBlur: () => setEyes({ hides: false, at: 0.5 }) })}>
+      <header className="relative mx-auto flex w-full max-w-120 flex-col gap-2 px-3 pt-5 pb-6">
         <div className="h-12">
           {back && (
             <a href={`#${back}`} aria-label="Back" className="flex size-12 items-center justify-center rounded-full">
@@ -44,9 +52,10 @@ export function Sheet({ title, back, children }: { title: string; back?: Path; c
             </a>
           )}
         </div>
-        <h1 className="px-5 text-4xl font-bold tracking-tight">{title}</h1>
+        <h1 className="title-in px-5 text-4xl font-bold tracking-tight">{title}</h1>
+        {bot && <div className={`absolute bottom-0 hidden min-[385px]:block ${BOTS[bot]}`}><PeekingBot hides={hides} at={at} /></div>}
       </header>
-      <main className="flex flex-1 flex-col rounded-t-4xl bg-night">
+      <main className="sheet-in relative flex flex-1 flex-col rounded-t-4xl bg-night">
         <div className="mx-auto flex w-full max-w-120 flex-1 flex-col px-8 pt-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))]">{children}</div>
       </main>
     </div>
@@ -82,7 +91,7 @@ export function Field({ label, problem, hint, type = "text", ...rest }: FieldPro
 /** What went wrong with the whole request. Fields say what is wrong with themselves. */
 export function Problem({ error }: { error: Error | null }) {
   if (!error || Object.keys(fieldProblems(error)).length > 0) return null;
-  return <p role="alert" className="text-warn">{error.message}</p>;
+  return <p role="alert" className="shake text-warn">{error.message}</p>;
 }
 
 export const fieldProblems = (error: Error | null): Record<string, string> => (error instanceof ApiError ? error.fields : {});

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/red-hat-display";
+@import "./motion.css";
 
 @theme {
   --font-sans: "Red Hat Display Variable", system-ui, sans-serif;
@@ -30,5 +31,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+  *, *::before { animation: none !important; transition: none !important; }
+  .letter, .card-falls, .listens::before { display: none !important; }
 }

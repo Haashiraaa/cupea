@@ -66,7 +66,7 @@ function Code({ answered, again }: StepProps) {
     onSuccess: answered,
   });
   return (
-    <Sheet title="Enter the code">
+    <Sheet title="Enter the code" bot="small">
       <Form<"code"> onSend={(values) => send.mutate(values)} foot={
         <>
           <Problem error={send.error} />

@@ -16,7 +16,7 @@ export function LogIn() {
     },
   });
   return (
-    <Sheet title="Log in" back="/">
+    <Sheet title="Log in" back="/" bot="big">
       <Form<"login" | "password"> onSend={(values) => send.mutate({ ...values, login: values.login.trim() })} foot={
         <>
           <Problem error={send.error} />

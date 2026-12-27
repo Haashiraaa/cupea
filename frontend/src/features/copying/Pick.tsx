@@ -106,7 +106,7 @@ function List({ of, locked = () => false, has, tap, empty }: ListProps) {
         </label>
       )}
       <ul className="-mx-5 flex flex-col gap-1.5">
-        {found.map((c) => <li key={c.id}><Row channel={c} locked={locked(c)} on={has(c)} tap={() => tap({ id: c.id, title: c.title })} /></li>)}
+        {found.map((c, i) => <li key={c.id} className="row-in" style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}><Row channel={c} locked={locked(c)} on={has(c)} tap={() => tap({ id: c.id, title: c.title })} /></li>)}
       </ul>
       {!found.length && <p className="text-mist">No channel by that name.</p>}
     </>
@@ -117,12 +117,12 @@ function Row({ channel, locked, on, tap }: { channel: Channel; locked: boolean; 
   const about = locked ? "The owner has turned copying off" : channel.private ? "Private channel" : "Public channel";
   return (
     <button type="button" disabled={locked} aria-pressed={on} onClick={tap}
-      className={`flex min-h-18 w-full items-center justify-between gap-4 rounded-[18px] px-5 py-3 text-left ${on ? "bg-blue" : ""} ${locked ? "text-mist" : ""}`}>
+      className={`flex min-h-18 w-full items-center justify-between gap-4 rounded-[18px] px-5 py-3 text-left transition-colors duration-200 ${on ? "bg-blue" : ""} ${locked ? "text-mist" : ""}`}>
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="text-[19px] font-bold break-words">{channel.title}</span>
         <span className={`text-[15px] ${on ? "text-sky" : "text-mist"}`}>{about}</span>
       </span>
-      {on && <CheckIcon />}
+      {on && <span className="pop"><CheckIcon /></span>}
       {locked && <LockIcon />}
     </button>
   );

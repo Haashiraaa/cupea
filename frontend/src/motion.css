@@ -1,0 +1,66 @@
+/* How things move. index.css turns all of it off for people who asked their phone for less motion. */
+
+/* a sheet comes up over the blue, and its title after it */
+.sheet-in { animation: sheet-in .5s cubic-bezier(.2, .9, .25, 1) backwards; }
+.title-in { animation: title-in .45s .08s ease-out backwards; }
+.row-in { animation: row-in .4s cubic-bezier(.2, .9, .25, 1) backwards; }
+.pop { animation: pop .35s cubic-bezier(.3, 1.7, .5, 1); }
+.shake { animation: shake .4s ease-in-out; }
+@keyframes sheet-in { from { transform: translateY(48px); opacity: 0; } }
+@keyframes title-in { from { transform: translateX(-16px); opacity: 0; } }
+@keyframes row-in { from { transform: translateY(18px); opacity: 0; } }
+@keyframes pop { from { transform: scale(.3); } }
+@keyframes shake { 25% { transform: translateX(-7px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+
+/* the bot */
+[class^="bot-"], [class*=" bot-"], .peek * { transform-box: fill-box; transform-origin: center; }
+.bot-in { animation: bot-in .8s cubic-bezier(.25, 1.25, .45, 1) backwards; }
+.bot-eye { animation: blink 4.6s 1s infinite; }
+.bot-light { animation: glow 2.4s ease-in-out infinite alternate; }
+.bot-awake .bot-head { animation: nod 5s ease-in-out infinite; }
+.bot-awake .bot-arm { transform-origin: 80% 10%; animation: sway 5s ease-in-out infinite; }
+.bot-awake .bot-wave { transform-origin: 20% 10%; animation: wave 7s 1s ease-in-out infinite; }
+.bot-awake .bot-arrow { animation: take 3.6s 1.2s ease-in infinite; }
+.bot-asleep .bot-eye { animation: none; transform: scaleY(.16); }
+.bot-asleep .bot-head { animation: breathe 3.6s ease-in-out infinite; }
+.bot-asleep .bot-light { animation: none; opacity: .35; }
+@keyframes bot-in { from { transform: translateY(70%); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes glow { to { opacity: .45; } }
+@keyframes nod { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg) translateY(2px); } }
+@keyframes breathe { 50% { transform: translateY(6px); } }
+@keyframes sway { 50% { transform: rotate(6deg); } }
+@keyframes wave { 0%, 22%, 100% { transform: rotate(0); } 4%, 12% { transform: rotate(-118deg); } 8%, 16% { transform: rotate(-92deg); } }
+@keyframes take { 0%, 42%, 60%, 100% { transform: scale(1); } 50% { transform: scale(1.25) translateY(3px); } }
+
+/* messages that the bot on the first screen takes in: its arrow answers in the same rhythm */
+.letter { animation: letter 3.6s 1.2s ease-in infinite backwards; }
+@keyframes letter {
+  0% { transform: translate(-190%, -330%) rotate(-24deg); opacity: 0; }
+  12% { opacity: 1; }
+  44% { transform: translate(0, 0) rotate(0) scale(.45); opacity: 1; }
+  50%, 100% { transform: translate(0, 0) scale(.1); opacity: 0; }
+}
+
+/* the head over a sheet */
+.peek { animation: peek .5s .25s cubic-bezier(.25, 1.4, .45, 1) backwards; }
+.peek .bot-look { transition: transform .2s; transform: translate(calc((var(--at) - .5) * 26px), 5px); }
+.peek .peek-paw { transition: transform .28s cubic-bezier(.3, 1.4, .5, 1); }
+.peek-hides .peek-paw { transform: translate(20px, -52px) rotate(14deg); }
+.peek-hides .peek-paw-right { transform: translate(-20px, -52px) rotate(-14deg); }
+:has(> * [role="alert"]) .peek-head { animation: shake .4s ease-in-out 2; }
+@keyframes peek { from { transform: translateY(100%); } }
+
+/* home: a ring while it listens, and a card for each message that really was copied */
+.listens::before { content: ""; position: absolute; inset: 0; border-radius: 999px; border: 3px solid white; animation: ring 2.4s ease-out infinite; }
+.card-falls { animation: card-falls 1.5s cubic-bezier(.45, 0, .4, 1) forwards; }
+.got-one { animation: got-one .5s .95s ease-out; }
+@keyframes ring { from { opacity: .6; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes card-falls {
+  0% { transform: translateY(-34dvh) rotate(-8deg); opacity: 0; }
+  15% { opacity: 1; }
+  42%, 52% { transform: translateY(0) scale(.5); opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(26dvh) rotate(5deg); opacity: 0; }
+}
+@keyframes got-one { 40% { transform: translateY(6px); } }
