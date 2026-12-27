@@ -37,16 +37,17 @@ export function Bot({ className = "", asleep = false }: { className?: string; as
 }
 
 /**
- * Only its head, looking over the edge of a sheet. It follows what is typed, and covers its eyes for
- * a password. `at` is how far along the text is, from 0 to 1.
+ * Only its head, looking over the edge of a sheet with its paws on it. It follows what is typed, and
+ * covers its eyes for a password. `at` is how far along the text is, from 0 to 1.
  */
 export function PeekingBot({ hides, at }: { hides: boolean; at: number }) {
   return (
-    <svg aria-hidden viewBox="110 18 180 130" className={`peek block w-full overflow-visible ${hides ? "peek-hides" : ""}`} style={{ "--at": at } as React.CSSProperties}>
-      <g className="peek-head"><Head /></g>
-      <g fill="#C9D7FF">
-        <rect x="140" y="134" width="34" height="60" rx="17" className="peek-paw" />
-        <rect x="226" y="134" width="34" height="60" rx="17" className="peek-paw peek-paw-right" />
+    <svg aria-hidden viewBox="110 22 180 130" className={`peek block w-full overflow-visible ${hides ? "peek-hides" : ""}`} style={{ "--at": at } as React.CSSProperties}>
+      <clipPath id="edge"><rect x="90" y="-40" width="220" height="192" /></clipPath>
+      <g clipPath="url(#edge)"><g className="peek-up"><g className="peek-head"><Head /></g></g></g>
+      <g fill="#C9D7FF" className="peek-paws">
+        <rect x="128" y="138" width="32" height="32" rx="16" className="peek-paw" />
+        <rect x="240" y="138" width="32" height="32" rx="16" className="peek-paw peek-paw-right" />
       </g>
     </svg>
   );

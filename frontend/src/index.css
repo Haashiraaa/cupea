@@ -2,6 +2,9 @@
 @import "@fontsource-variable/red-hat-display";
 @import "./motion.css";
 
+/* a screen with room to spare: not a small phone, and no keyboard over it */
+@custom-variant roomy (@media (min-height: 35rem));
+
 @theme {
   --font-sans: "Red Hat Display Variable", system-ui, sans-serif;
   --color-blue: #1b4ddb;
