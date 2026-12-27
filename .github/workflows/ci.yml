@@ -13,8 +13,8 @@ name: CI
 #
 # Jobs only run for what changed, also to save minutes (the `changes` job,
 # .github/scripts/ci_changes.sh): the backend checks run when backend/, scripts/, tests/ or
-# pyproject.toml changed, and never for a pull request titled `docs: ...`. A change to CI
-# itself, or any doubt, runs everything. A skipped job counts as passed in `ci-ok` only when
+# pyproject.toml changed, and never for a pull request titled `docs: ...`. The frontend checks
+# run when frontend/ changed. A change to CI itself, or any doubt, runs everything. A skipped job counts as passed in `ci-ok` only when
 # `changes` said to skip it.
 on:
   push:
@@ -41,6 +41,7 @@ jobs:
       pull-requests: read     # to read the branch's pull request title
     outputs:
       backend: ${{ steps.decide.outputs.backend }}
+      frontend: ${{ steps.decide.outputs.frontend }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -96,6 +97,34 @@ jobs:
         # -n auto: one worker per CPU core, each with its own database file
         run: pytest -q -n auto --cov=backend --cov-report=term:skip-covered
 
+  frontend:
+    name: Frontend (types, tests, build)
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install (exact versions from package-lock.json)
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      - name: Types and build
+        run: npm run build
+
   commit-style:
     # Advisory only: it warns, it never fails. The changelog is written from commit messages,
     # and a message that is not in the usual `type: summary` form is silently left out of it.
@@ -111,7 +140,7 @@ jobs:
 
   ci-ok:
     name: ci-ok
-    needs: [changes, backend]
+    needs: [changes, backend, frontend]
     if: "${{ always() && !startsWith(github.event.head_commit.message, 'chore(main): release') }}"
     runs-on: ubuntu-24.04
     steps:
@@ -120,5 +149,7 @@ jobs:
         run: |
           echo "changes:  ${{ needs.changes.result }} (backend=${{ needs.changes.outputs.backend }})"
           echo "backend:  ${{ needs.backend.result }}"
+          echo "frontend: ${{ needs.frontend.result }} (frontend=${{ needs.changes.outputs.frontend }})"
           test "${{ needs.changes.result }}" = "success"
           if [ "${{ needs.changes.outputs.backend }}" = "true" ]; then test "${{ needs.backend.result }}" = "success"; else test "${{ needs.backend.result }}" = "skipped"; fi
+          if [ "${{ needs.changes.outputs.frontend }}" = "true" ]; then test "${{ needs.frontend.result }}" = "success"; else test "${{ needs.frontend.result }}" = "skipped"; fi

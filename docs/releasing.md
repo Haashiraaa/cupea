@@ -17,7 +17,8 @@ Releases happen **only from `main`**.
 3. That pull request only holds the new `CHANGELOG.md` section and the version bump
    (`pyproject.toml`, `.release-please-manifest.json`).
 4. **A person merges that pull request when they want to ship.** Merging creates the tag
-   `vX.Y.Z` and a GitHub Release with the same notes. Until then nothing is tagged.
+   `cupea-vX.Y.Z` and a GitHub Release with the same notes. Until then nothing is tagged. The workflow then
+   makes the app's screens and adds them to the release as `cupea-web.tar.gz`.
 5. A server deploys a tag, not a branch tip.
 
 ## What each commit type does

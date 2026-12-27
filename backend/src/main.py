@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from importlib import metadata
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from backend.src.api.deps import get_db
 from backend.src.api.routes import auth, copying, telegram
 from backend.src.api.schemas import HealthOut
+from backend.src.api.web import WEB_DIR, add_screens
 from backend.src.config import get_settings
 from backend.src.db import queries
 from backend.src.exceptions.errors import (
@@ -23,6 +24,7 @@ from backend.src.exceptions.errors import (
     SourceError,
 )
 from backend.src.logger import report_error
+from backend.src.version import version
 
 # Errors whose message is written for the person. The first match counts, and any other is a 500.
 ANSWERS: list[tuple[type[Exception], int]] = [
@@ -33,15 +35,7 @@ ANSWERS: list[tuple[type[Exception], int]] = [
 ]
 
 
-def version() -> str:
-    """The installed release. An update that did not reinstall shows the old number."""
-    try:
-        return metadata.version("cupea")
-    except metadata.PackageNotFoundError:
-        return "unknown"
-
-
-def create_app() -> FastAPI:
+def create_app(web_dir: Path = WEB_DIR) -> FastAPI:
     app = FastAPI(title="Cupea API", version=version(), docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
     app.add_middleware(
         CORSMiddleware,
@@ -58,6 +52,7 @@ def create_app() -> FastAPI:
     app.add_exception_handler(RequestRateLimited, too_many)  # type: ignore[arg-type]
     app.add_exception_handler(RequestValidationError, invalid)  # type: ignore[arg-type]
     app.add_exception_handler(Exception, server_error)
+    add_screens(app, web_dir)
     return app
 
 

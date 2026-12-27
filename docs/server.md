@@ -78,6 +78,7 @@ sed -i 's/^COOKIE_SECURE=.*/COOKIE_SECURE=true/' .env
 cupea setup encryption-key
 cupea setup jwt-secret
 cupea setup database
+cupea setup web                                      # the app's screens
 grep ENCRYPTION_KEY= .env
 exit
 ```
@@ -94,6 +95,7 @@ systemctl daemon-reload
 systemctl enable --now cupea-api cupea-copy
 caddy validate --config /etc/caddy/Caddyfile
 systemctl reload caddy
+install -m 755 /home/cupea/cupea/deploy/deploy.sh ~/deploy.sh    # for updates, see below
 ```
 
 Both start again after a crash and after a reboot.
@@ -107,11 +109,17 @@ curl https://cupea.example.com/api/health
 
 No certificate? See `journalctl -u caddy -n 50 --no-pager`. Usually the name does not point here yet.
 
-The last line should say `"status":"ok"` and `"sign_up_open":true`. **Make your account right away:**
+The last line should say `"status":"ok"` and `"sign_up_open":true`. **Open
+`https://cupea.example.com` and make your account right away:**
 the first account can be made by anybody who finds the server. After that new accounts are off. To let
 somebody else in, set `SIGN_UP_OPEN=true` in `.env`, restart `cupea-api`, and set it back afterwards.
 
-Until the screens exist, `https://cupea.example.com/api/docs` lets you try every request.
+On a phone, add it to the Home Screen: it then opens like an app. `https://cupea.example.com/api/docs`
+lets you try every request by hand.
+
+**Already copying from the terminal?** What `cupea setup channels` picked belongs to no account and keeps
+running next to what you pick in the app, so every message would arrive twice. Before you press start in the
+app, run this as cupea, in its folder: `.venv/bin/cupea setup telegram --remove`.
 
 ## Look after it
 
@@ -126,10 +134,20 @@ Until the screens exist, `https://cupea.example.com/api/docs` lets you try every
 `https://cupea.example.com/api/health` tells you when the API stops. It does not see `cupea-copy`: the app
 shows `offline` when that one is not running.
 
-**Update** to a release, or go back to an older one:
+**Update** to a release, or go back to an older one (as root):
 
 ```bash
-bash /home/cupea/cupea/deploy/update.sh X.Y.Z
+~/deploy.sh X.Y.Z        # such as 0.5.0; never a branch
+```
+
+Give a new release a few minutes before you deploy it: GitHub is still making its screens.
+
+No `~/deploy.sh` yet? Put it there once. It never has to change, because it runs the `deploy/update.sh` of the
+release you name:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/haashiraaa/cupea/main/deploy/deploy.sh -o ~/deploy.sh
+chmod +x ~/deploy.sh
 ```
 
 It saves the database in `/home/cupea/cupea/backups` first, and keeps the last five. Those copies are on

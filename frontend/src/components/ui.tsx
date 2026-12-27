@@ -1,0 +1,103 @@
+// The small parts every screen is made of.
+
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
+
+import { ApiError } from "@/api/http";
+import type { Path } from "@/lib/nav";
+
+import { BackIcon } from "./icons";
+
+const PILL = "flex h-15 w-full flex-none items-center justify-center rounded-full px-6 text-lg font-bold transition-opacity disabled:opacity-50";
+const LOOKS = {
+  solid: "bg-white text-night hover:opacity-90",
+  outline: "border border-line text-white hover:bg-field",
+  danger: "bg-warn text-night hover:opacity-90",
+};
+
+type Look = { look?: keyof typeof LOOKS };
+
+export function Button({ look = "solid", busy, children, ...rest }: ComponentProps<"button"> & Look & { busy?: boolean }) {
+  return (
+    <button type="button" {...rest} disabled={busy || rest.disabled} className={`${PILL} ${LOOKS[look]}`}>
+      {busy ? "One moment…" : children}
+    </button>
+  );
+}
+
+export function LinkButton({ look = "solid", to, children }: Look & { to: Path; children: ReactNode }) {
+  return <a href={`#${to}`} className={`${PILL} ${LOOKS[look]}`}>{children}</a>;
+}
+
+export function TextLink({ to, children }: { to: Path; children: ReactNode }) {
+  return <a href={`#${to}`} className="font-bold text-white underline underline-offset-4">{children}</a>;
+}
+
+/** The look of every screen but home: a blue top with the title, and a dark sheet over it. */
+export function Sheet({ title, back, children }: { title: string; back?: Path; children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh flex-col bg-blue pt-[env(safe-area-inset-top)]">
+      <header className="mx-auto flex w-full max-w-120 flex-col gap-2 px-3 pt-5 pb-6">
+        <div className="h-12">
+          {back && (
+            <a href={`#${back}`} aria-label="Back" className="flex size-12 items-center justify-center rounded-full">
+              <BackIcon />
+            </a>
+          )}
+        </div>
+        <h1 className="px-5 text-4xl font-bold tracking-tight">{title}</h1>
+      </header>
+      <main className="flex flex-1 flex-col rounded-t-4xl bg-night">
+        <div className="mx-auto flex w-full max-w-120 flex-1 flex-col px-8 pt-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))]">{children}</div>
+      </main>
+    </div>
+  );
+}
+
+type FieldProps = ComponentProps<"input"> & { label: string; name: string; problem?: string; hint?: string };
+
+export function Field({ label, problem, hint, type = "text", ...rest }: FieldProps) {
+  const id = useId();
+  const [shown, setShown] = useState(false);
+  const secret = type === "password";
+  const said = problem ?? hint;
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <label htmlFor={id} className="text-mist">{label}</label>
+      <div className="relative">
+        <input id={id} required {...rest} type={secret && shown ? "text" : type} aria-invalid={!!problem}
+          aria-describedby={said ? `${id}-said` : undefined}
+          className={`h-14 w-full min-w-0 appearance-none rounded-2xl border bg-field px-4.5 text-[17px] placeholder:text-mist/70 ${problem ? "border-warn" : "border-line"} ${secret ? "pr-18" : ""}`} />
+        {secret && (
+          <button type="button" onClick={() => setShown(!shown)} aria-label={`${shown ? "Hide" : "Show"} ${label.toLowerCase()}`}
+            className="absolute inset-y-0 right-1 rounded-2xl px-3 text-[15px] font-bold text-mist">
+            {shown ? "Hide" : "Show"}
+          </button>
+        )}
+      </div>
+      {said && <p id={`${id}-said`} className={`text-[15px] ${problem ? "text-warn" : "text-mist"}`}>{said}</p>}
+    </div>
+  );
+}
+
+/** What went wrong with the whole request. Fields say what is wrong with themselves. */
+export function Problem({ error }: { error: Error | null }) {
+  if (!error || Object.keys(fieldProblems(error)).length > 0) return null;
+  return <p role="alert" className="text-warn">{error.message}</p>;
+}
+
+export const fieldProblems = (error: Error | null): Record<string, string> => (error instanceof ApiError ? error.fields : {});
+
+type FormProps<K extends string> = { onSend: (values: Record<K, string>) => void; children: ReactNode; foot: ReactNode };
+
+/** Fields at the top, the button at the bottom of the screen. */
+export function Form<K extends string>({ onSend, children, foot }: FormProps<K>) {
+  return (
+    <form className="flex flex-1 flex-col justify-between gap-8" onSubmit={(event) => {
+      event.preventDefault();
+      onSend(Object.fromEntries(new FormData(event.currentTarget)) as Record<K, string>);
+    }}>
+      <div className="flex flex-col gap-5">{children}</div>
+      <div className="flex flex-col gap-4">{foot}</div>
+    </form>
+  );
+}
