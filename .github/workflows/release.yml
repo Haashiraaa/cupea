@@ -84,6 +84,8 @@ jobs:
         name: Screens
         run: npm ci && npm run build && npx cap sync android
         working-directory: frontend
+        env:
+          VITE_SERVER: ${{ vars.CUPEA_SERVER }} # empty: the app asks for a server
       - if: env.KEY != ''
         name: Signed app
         run: |
