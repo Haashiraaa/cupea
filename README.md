@@ -112,7 +112,7 @@ scripts/          the `cupea` command: one file per script
 alembic/          database changes
 tests/            laid out like the code
 docs/
-deploy/           what a server needs: systemd and Caddy files
+deploy/           what a server needs: systemd and Caddy files, and update.sh
 ```
 
 ## Work on it

@@ -1,25 +1,65 @@
 # Put Cupea on a server
 
-For a small Ubuntu 24.04 server, such as Vultr's 1 CPU and 1 GB plan. Two programs run all the time:
-`cupea-api` answers the app, and `cupea-copy` copies. Caddy stands in front of the API and adds https.
-
-These steps have not been tried on a real server yet.
+For a small Ubuntu server (24.04 or 26.04 LTS), such as Vultr's 1 CPU and 1 GB plan. Two programs run
+all the time: `cupea-api` answers the app, and `cupea-copy` copies. Caddy stands in front of the API and
+adds https. Do the steps in order, and don't go past a **CHECK** that fails.
 
 ## Before you start
 
-- Make the server with **Ubuntu 24.04 LTS** and your SSH key.
-- Point a name at it: an A record such as `cupea.example.com` with the server's IP address. The app
-  needs https, and the certificate is made for a name.
+- Make the server with an Ubuntu **LTS** version and your SSH key.
+- Point a name at it: an A record such as `cupea.example.com` with the server's IP address. The app needs
+  https, and the certificate is made for a name. On Cloudflare, set it to **DNS only** (grey cloud).
 
-Below, replace `cupea.example.com` with your name.
+Below, replace `cupea.example.com` with your name, and `SERVER_IP` with the address.
+
+**CHECK**, on your own computer: `dig +short cupea.example.com` prints `SERVER_IP`.
 
 ## 1. The server (as root)
 
 ```bash
 apt update && apt upgrade -y
-apt install -y python3-venv git caddy sqlite3 ufw
-ufw allow OpenSSH && ufw allow 80,443/tcp && ufw --force enable
+apt install -y python3-venv git curl caddy sqlite3 ufw fail2ban unattended-upgrades
 adduser --disabled-password --gecos "" cupea
+timedatectl set-timezone UTC
+```
+
+The user `cupea` runs the programs. It has no password and cannot become root.
+
+Firewall, blocking of people who guess passwords, and security updates by themselves:
+
+```bash
+ufw allow OpenSSH && ufw allow 80,443/tcp && ufw allow 443/udp && ufw --force enable
+systemctl enable --now fail2ban
+dpkg-reconfigure -f noninteractive unattended-upgrades
+```
+
+Swap, so that 1 GB of memory is not a hard wall. Skip it if `swapon --show` prints something.
+
+```bash
+fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+echo '/swapfile none swap sw 0 0' >> /etc/fstab
+```
+
+Only SSH keys may log in, never a password:
+
+```bash
+cat > /etc/ssh/sshd_config.d/00-hardening.conf <<'EOF'
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin prohibit-password
+EOF
+sshd -t && systemctl reload ssh
+```
+
+The name must start with `00-`: the first value read wins, and many servers come with a file that allows
+passwords.
+
+**CHECK:** keep this window open. In a new one, `ssh root@SERVER_IP` still lets you in. Then here:
+
+```bash
+sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'   # no, and without-password
+timedatectl | grep synchronized                                 # yes: Telegram needs the right time
+free -h && ufw status
 ```
 
 ## 2. Cupea (as the user cupea)
@@ -28,22 +68,22 @@ adduser --disabled-password --gecos "" cupea
 su - cupea
 git clone https://github.com/haashiraaa/cupea.git
 cd cupea
+git checkout "$(git describe --tags --abbrev=0)"    # the newest release
 python3 -m venv .venv
-.venv/bin/pip install -e .
 source .venv/bin/activate
+pip install -e .
 
 cp .env.example .env
 sed -i 's/^COOKIE_SECURE=.*/COOKIE_SECURE=true/' .env
 cupea setup encryption-key
 cupea setup jwt-secret
 cupea setup database
+grep ENCRYPTION_KEY= .env
 exit
 ```
 
-While the repository is private, `git clone` asks for a GitHub username and a token with read access.
-
-**Copy `ENCRYPTION_KEY` from `.env` to a safe place.** Without it, everybody has to connect Telegram
-again.
+**Copy `ENCRYPTION_KEY` into your password manager.** Without it, everybody has to connect Telegram
+again. Never send it, or the rest of `.env`, to anybody.
 
 ## 3. Keep it running (as root)
 
@@ -52,6 +92,7 @@ cp /home/cupea/cupea/deploy/cupea-*.service /etc/systemd/system/
 sed 's/cupea.example.com/YOUR.NAME.HERE/' /home/cupea/cupea/deploy/Caddyfile > /etc/caddy/Caddyfile
 systemctl daemon-reload
 systemctl enable --now cupea-api cupea-copy
+caddy validate --config /etc/caddy/Caddyfile
 systemctl reload caddy
 ```
 
@@ -60,11 +101,13 @@ Both start again after a crash and after a reboot.
 ## 4. Check it, and make your account
 
 ```bash
-curl https://cupea.example.com/api/health
 systemctl status cupea-api cupea-copy --no-pager
+curl https://cupea.example.com/api/health
 ```
 
-The first line should say `"status":"ok"` and `"sign_up_open":true`. **Make your account right away:**
+No certificate? See `journalctl -u caddy -n 50 --no-pager`. Usually the name does not point here yet.
+
+The last line should say `"status":"ok"` and `"sign_up_open":true`. **Make your account right away:**
 the first account can be made by anybody who finds the server. After that new accounts are off. To let
 somebody else in, set `SIGN_UP_OPEN=true` in `.env`, restart `cupea-api`, and set it back afterwards.
 
@@ -77,11 +120,18 @@ Until the screens exist, `https://cupea.example.com/api/docs` lets you try every
 | read the logs | `journalctl -u cupea-copy -f` (or `-u cupea-api`) |
 | restart after changing `.env` | `systemctl restart cupea-api cupea-copy` |
 | give somebody a new password | as cupea, in its folder: `.venv/bin/cupea admin password NAME` |
-| back up | as cupea, in its folder: `sqlite3 data/cupea.db ".backup backup.db"`; keep it apart from the key |
+| see what is wrong | `journalctl -u cupea-copy -p warning --since today` |
 
-Update to a newer version:
+**Know when it is down.** A free uptime monitor (UptimeRobot, Better Stack) on
+`https://cupea.example.com/api/health` tells you when the API stops. It does not see `cupea-copy`: the app
+shows `offline` when that one is not running.
+
+**Update** to a release, or go back to an older one:
 
 ```bash
-su - cupea -c 'cd cupea && git pull --ff-only && .venv/bin/pip install -e . && .venv/bin/cupea setup database'
-systemctl restart cupea-api cupea-copy
+bash /home/cupea/cupea/deploy/update.sh vX.Y.Z
 ```
+
+It saves the database in `/home/cupea/cupea/backups` first, and keeps the last five. Those copies are on
+the same disk. If the server is lost, everybody makes their account and connects Telegram again.
+An older release does not undo database changes; if it does not start, put a saved copy back.
