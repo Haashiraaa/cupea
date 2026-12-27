@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Update Cupea on a server to a release. Run as root:
 #
-#   bash /home/cupea/cupea/deploy/update.sh v0.2.1    # an older release puts that one back
+#   bash /home/cupea/cupea/deploy/update.sh 0.2.1    # an older release puts that one back
 #
 # It saves the database first, and says so when the API does not answer afterwards.
 set -euo pipefail
 
 main() {
-  TAG="${1:?usage: update.sh vX.Y.Z   (a release, never a branch)}"
+  local version="${1:?usage: update.sh X.Y.Z   (a release, never a branch)}"
+  TAG="cupea-v${version#v}" # what release-please calls a release
   APP=/home/cupea/cupea
   as_cupea() { runuser -u cupea -- env HOME=/home/cupea sh -c "cd $APP && $1"; }
 
@@ -24,7 +25,7 @@ main() {
   for _ in $(seq 20); do
     if curl -fsS http://127.0.0.1:8000/api/health; then
       echo
-      echo "Cupea $TAG is running"
+      echo "$TAG is running"
       exit 0
     fi
     sleep 2

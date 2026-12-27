@@ -129,7 +129,7 @@ shows `offline` when that one is not running.
 **Update** to a release, or go back to an older one:
 
 ```bash
-bash /home/cupea/cupea/deploy/update.sh vX.Y.Z
+bash /home/cupea/cupea/deploy/update.sh X.Y.Z
 ```
 
 It saves the database in `/home/cupea/cupea/backups` first, and keeps the last five. Those copies are on
