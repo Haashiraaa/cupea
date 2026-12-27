@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.2.1...cupea-v0.3.0) (2026-12-27)
+
+
+### Features
+
+* safer server setup, and one command to update ([#11](https://github.com/Haashiraaa/cupea/issues/11)) ([9809b53](https://github.com/Haashiraaa/cupea/commit/9809b5307739b7bae6983f68ea52e487365244ed))
+
 ## [0.2.1](https://github.com/Haashiraaa/cupea/compare/cupea-v0.2.0...cupea-v0.2.1) (2026-12-27)
 
 
