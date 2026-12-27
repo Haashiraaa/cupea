@@ -109,10 +109,13 @@ curl https://cupea.example.com/api/health
 
 No certificate? See `journalctl -u caddy -n 50 --no-pager`. Usually the name does not point here yet.
 
-The last line should say `"status":"ok"` and `"sign_up_open":true`. **Open
-`https://cupea.example.com` and make your account right away:**
-the first account can be made by anybody who finds the server. After that new accounts are off. To let
-somebody else in, set `SIGN_UP_OPEN=true` in `.env`, restart `cupea-api`, and set it back afterwards.
+The last line should say `"status":"ok"` and `"sign_up_open":true`. **Open `https://cupea.example.com` and
+make your account right away.**
+
+`SIGNUP_LIMIT` in `.env` says how many accounts there may be: 1, unless you change it. To let more people in,
+raise it and restart `cupea-api`. It is a number, not a guest list: while there is room, anybody who finds
+the address can take a place. So raise it when somebody is about to sign up. Accounts that exist always keep
+working, also when you lower it.
 
 On a phone, add it to the Home Screen: it then opens like an app. `https://cupea.example.com/api/docs`
 lets you try every request by hand.

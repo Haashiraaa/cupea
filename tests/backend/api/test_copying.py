@@ -122,7 +122,7 @@ def test_deleting_the_account_takes_everything_of_it_and_nothing_else(
 
 def test_one_account_never_sees_anothers(connected: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     connected.put("/api/route", json=PICK)
-    monkeypatch.setattr(get_settings(), "sign_up_open", True)
+    monkeypatch.setattr(get_settings(), "signup_limit", 2)
     other = connected.post("/api/auth/register", json={**ADA, "email": "b@example.com", "username": "bola"}).json()
     headers = {"Authorization": f"Bearer {other['access_token']}"}
     assert connected.get("/api/telegram", headers=headers).json()["connected"] is False

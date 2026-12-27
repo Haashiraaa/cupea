@@ -36,6 +36,11 @@ def count_users(session: Session) -> int:
     return session.scalar(select(func.count()).select_from(User)) or 0
 
 
+def has_room(session: Session, limit: int, joining: int = 0) -> bool:
+    """Whether one more account fits. `joining` counts the ones already written that still have to fit."""
+    return limit == 0 or count_users(session) - joining < limit
+
+
 # ---------- the Telegram login ----------
 def save_login(session: Session, user_id: int | None, login: TelegramLogin, crypto: Crypto) -> None:
     """Replaces the stored login: everybody has one. A route that had failed gets another chance."""

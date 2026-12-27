@@ -25,15 +25,19 @@ def test_signing_up_and_who_am_i(ada: TestClient) -> None:
     assert "password" not in str(me)
 
 
-def test_only_the_first_account_is_free(api: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_no_more_accounts_than_the_limit(api: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     assert api.get("/api/health").json()["sign_up_open"] is True
     assert api.post("/api/auth/register", json=ADA).status_code == 201
     assert api.get("/api/health").json()["sign_up_open"] is False
     # a taken name and a free one get the same answer
     assert [api.post("/api/auth/register", json=who).status_code for who in (ADA, bola())] == [403, 403]
-    monkeypatch.setattr(get_settings(), "sign_up_open", True)
+    monkeypatch.setattr(get_settings(), "signup_limit", 2)
+    assert api.get("/api/health").json()["sign_up_open"] is True
     assert api.post("/api/auth/register", json=ADA).status_code == 409
     assert api.post("/api/auth/register", json=bola()).status_code == 201
+    assert api.get("/api/health").json()["sign_up_open"] is False
+    monkeypatch.setattr(get_settings(), "signup_limit", 0)  # no limit
+    assert api.get("/api/health").json()["sign_up_open"] is True
 
 
 @pytest.mark.parametrize(("today", "age"), [(date(2026, 4, 30), 17), (date(2026, 5, 1), 18)])
