@@ -6,9 +6,16 @@ from collections.abc import Collection
 from typing import Any
 
 from telethon import TelegramClient
+from telethon.tl.types import DialogCommunity, PeerChannel
 
 from backend.src.exceptions.errors import ChannelError
 from backend.src.schemas import ChannelInfo
+
+# Telegram lists the communities an account is in between its channels. Telethon 1.46 knows the type
+# but asks every entry for a peer and a last message, which a community does not have, and crashes.
+# With these it counts the entry, finds no channel 0, and goes on. Delete them once Telethon does it.
+DialogCommunity.peer = PeerChannel(0)  # type: ignore[attr-defined]
+DialogCommunity.top_message = 0  # type: ignore[attr-defined]
 
 
 def describe(chat_id: int, channel: Any) -> ChannelInfo:  # noqa: ANN401  (a Telethon Channel)
