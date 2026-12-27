@@ -10,7 +10,7 @@ Copies new messages from Telegram channels you follow into a channel of your own
 You pick **From** (one or more channels) and **To** (one channel). Cupea reads through your own
 Telegram login, and passes on every new message exactly as it was written. It keeps no messages.
 
-It runs from the terminal, or on a server with an API and accounts. Screens and an Android app come next.
+It runs from the terminal, or on a server with accounts and an app in the browser. An Android app comes next.
 
 **Use it with permission.** Copying a channel for other people needs its owner's agreement. When an
 owner has turned copying off, Telegram marks the channel as protected, and Cupea leaves it alone.
@@ -41,13 +41,16 @@ cupea jobs copy --dry-run      # prints what would be copied, and sends nothing
 cupea jobs copy                # copies, until you press Ctrl+C
 ```
 
-### With accounts, for the app
+### With accounts and the app
 
 ```bash
 cupea setup jwt-secret         # writes JWT_SECRET into .env
-cupea jobs api                 # the API; try it at http://127.0.0.1:8000/api/docs
+cupea setup web                # gets the app's screens; you need a release for this, not main
+cupea jobs api                 # open http://127.0.0.1:8000
 cupea jobs copy                # in a second terminal: copies for every account
 ```
+
+To make the screens yourself, see [frontend/README.md](frontend/README.md).
 
 Everybody connects their own Telegram and picks their own From and To. The first account can be made
 freely; more only while `SIGN_UP_OPEN=true`. Accounts are for people of 18 and over. To run it all on
@@ -109,11 +112,12 @@ backend/src/
   api/  main.py   the API: accounts, Telegram, channels, start and stop
   db/             the tables, and every read and write
   config/  exceptions/  security/  plugins.py  schemas.py  logger.py
+frontend/         the app's screens
 scripts/          the `cupea` command: one file per script
 alembic/          database changes
 tests/            laid out like the code
 docs/
-deploy/           what a server needs: systemd and Caddy files, and update.sh
+deploy/           what a server needs: systemd and Caddy files, deploy.sh and update.sh
 ```
 
 ## Work on it
@@ -122,6 +126,7 @@ deploy/           what a server needs: systemd and Caddy files, and update.sh
 pip install -e ".[dev]"
 ruff check . && pyright && pytest -q -n auto
 alembic check                  # if a table changed
+cd frontend && npm test && npm run build    # if a screen changed
 ```
 
 Pull request titles are `feat: ...`, `fix: ...` and so on, because they write the changelog and the

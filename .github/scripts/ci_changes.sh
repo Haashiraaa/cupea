@@ -2,12 +2,13 @@
 # Decides which CI jobs a push needs, so the backend checks only run when something they
 # check changed.
 #
-# Writes backend=true|false to $GITHUB_OUTPUT (or stdout when run by hand), with the reason in
-# the log.
+# Writes backend=true|false and frontend=true|false to $GITHUB_OUTPUT (or stdout when run by
+# hand), with the reason in the log.
 #
 #   backend   runs when the push changes backend/, scripts/, tests/, alembic/, alembic.ini or pyproject.toml, unless
 #             the pull request (or, before one is open, the head commit) is titled `docs: ...` /
 #             `docs(scope): ...`. A docs change never needs the tests.
+#   frontend  runs when the push changes frontend/.
 #   always    runs on "Run workflow" by hand, when CI itself changes (ci.yml or this script),
 #             and whenever the changed files cannot be worked out, so a doubt never skips a check.
 #
@@ -15,14 +16,12 @@
 # other branch, everything the branch adds to main (merge-base..sha). The whole branch, not just
 # the latest push, so a later docs-only push cannot skip backend changes made earlier.
 #
-# When a frontend/ folder is added, give it its own output here and its own job in ci.yml.
-#
 # Inputs (from the workflow): EVENT, REF, SHA, BEFORE, REPO, HEAD_MSG, and GH_TOKEN for the
 # pull request lookup.
 set -uo pipefail
 
 out() { if [[ -n "${GITHUB_OUTPUT:-}" ]]; then echo "$1" >> "$GITHUB_OUTPUT"; else echo "$1"; fi; }
-all() { echo "$1"; out backend=true; exit 0; }
+all() { echo "$1"; out backend=true; out frontend=true; exit 0; }
 
 [[ "${EVENT:-}" == "workflow_dispatch" ]] && all "Started by hand: running everything."
 
@@ -64,4 +63,12 @@ if grep -qE '^(backend|scripts|tests|alembic)/|^(pyproject\.toml|alembic\.ini)$'
 else
   echo "backend: skipped, no backend files changed."
   out backend=false
+fi
+
+if grep -qE '^frontend/' <<<"$FILES"; then
+  echo "frontend: runs, frontend files changed."
+  out frontend=true
+else
+  echo "frontend: skipped, no frontend files changed."
+  out frontend=false
 fi

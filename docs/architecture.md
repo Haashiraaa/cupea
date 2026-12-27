@@ -55,6 +55,9 @@ app  --->  API (cupea jobs api)  --->  database  <---  worker (cupea jobs copy) 
 | `GET /api/channels` | your channels, read from Telegram each time |
 | `GET /api/route`, `PUT /api/route`, `POST /api/route/start`, `POST /api/route/stop` | From and To, and copying |
 
+The API also gives out the app's screens (`api/web.py`), from `frontend/dist`. Every release has them ready
+made, and `cupea setup web` puts them there.
+
 The Android app gets a token in the answer to a login and sends it as `Authorization: Bearer`. A browser
 sends `X-Cupea-Client: web` and gets an HttpOnly cookie in its place. A 401 always means "log in to
 Cupea again"; trouble with Telegram is a 409 or a 502.

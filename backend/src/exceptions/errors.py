@@ -101,3 +101,10 @@ class RequestRateLimited(CupeaError):
 def wait_text(seconds: int) -> str:
     count, unit = (seconds, "second") if seconds < 60 else ((seconds + 59) // 60, "minute")
     return f"{count} {unit}{'s' if count != 1 else ''}"
+
+
+# --------------------------------------------------------------------------------------
+# Screens
+# --------------------------------------------------------------------------------------
+class ScreensNotFound(CupeaError):
+    """The ready-made screens of this release could not be fetched."""

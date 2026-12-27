@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Update Cupea on a server to a release. Run as root:
+# Update Cupea on a server to a release. ~/deploy.sh (deploy/deploy.sh) runs it, as root:
 #
-#   bash /home/cupea/cupea/deploy/update.sh 0.2.1    # an older release puts that one back
+#   ~/deploy.sh 0.2.1    # an older release puts that one back
 #
 # It saves the database first, and says so when the API does not answer afterwards.
 set -euo pipefail
 
 main() {
-  local version="${1:?usage: update.sh X.Y.Z   (a release, never a branch)}"
+  local version="${1:?usage: ~/deploy.sh X.Y.Z   (a release, never a branch)}"
   TAG="cupea-v${version#v}" # what release-please calls a release
   APP=/home/cupea/cupea
   as_cupea() { runuser -u cupea -- env HOME=/home/cupea sh -c "cd $APP && $1"; }
@@ -20,6 +20,11 @@ main() {
   as_cupea "ls -1t backups/*.db | tail -n +6 | xargs -r rm --"
 
   as_cupea "git checkout --quiet '$TAG' && .venv/bin/pip install --quiet -e . && .venv/bin/cupea setup database"
+  if [[ -f $APP/scripts/setup/web.py ]]; then # releases before the screens do not have it
+    as_cupea ".venv/bin/cupea setup web" || echo "the screens are still the old ones; run ~/deploy.sh again in a few minutes" >&2
+  else
+    as_cupea "rm -rf frontend/dist"
+  fi
   systemctl restart cupea-api cupea-copy
 
   for _ in $(seq 20); do

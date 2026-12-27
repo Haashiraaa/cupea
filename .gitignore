@@ -26,6 +26,9 @@ venv/
 .coverage
 htmlcov/
 
+# The app's screens
+node_modules/
+
 # Editors and OS
 .vscode/
 .idea/
