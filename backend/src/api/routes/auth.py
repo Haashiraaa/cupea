@@ -25,7 +25,7 @@ router = APIRouter(prefix="/auth", tags=["accounts"])
 
 # does not say which of the two is taken: a stranger could look up emails that way
 TAKEN = "This email or username cannot be used. If you already have an account, log in"
-CLOSED = "New accounts are turned off on this server. Ask whoever runs it"
+FULL = "This server takes no more accounts. Ask whoever runs it"
 WRONG_LOGIN = "Wrong name or password"
 
 
@@ -55,13 +55,13 @@ def register(body: RegisterIn, request: Request, response: Response, db: Session
         db.flush()
     except IntegrityError:
         db.rollback()
-        if not get_settings().sign_up_open:  # the same answer as for a free name: it tells nothing
-            raise HTTPException(status.HTTP_403_FORBIDDEN, CLOSED) from None
+        if not queries.has_room(db, get_settings().signup_limit):  # the same answer as for a free name: it tells nothing
+            raise HTTPException(status.HTTP_403_FORBIDDEN, FULL) from None
         raise HTTPException(status.HTTP_409_CONFLICT, TAKEN) from None
-    # counted after writing, which holds the write lock: two first accounts cannot both get in
-    if not get_settings().sign_up_open and queries.count_users(db) > 1:
+    # counted after writing, which holds the write lock: two people cannot both take the last place
+    if not queries.has_room(db, get_settings().signup_limit, joining=1):
         db.rollback()
-        raise HTTPException(status.HTTP_403_FORBIDDEN, CLOSED)
+        raise HTTPException(status.HTTP_403_FORBIDDEN, FULL)
     db.commit()
     return signed_in(request, response, user)
 

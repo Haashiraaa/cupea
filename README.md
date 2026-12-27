@@ -52,9 +52,9 @@ cupea jobs copy                # in a second terminal: copies for every account
 
 To make the screens yourself, see [frontend/README.md](frontend/README.md).
 
-Everybody connects their own Telegram and picks their own From and To. The first account can be made
-freely; more only while `SIGN_UP_OPEN=true`. Accounts are for people of 18 and over. To run it all on
-a server, see [docs/server.md](docs/server.md).
+Everybody connects their own Telegram and picks their own From and To. `SIGNUP_LIMIT`
+in `.env` says how many accounts there may be: 1, unless you change it. Accounts are for people of 18 and
+over. To run it all on a server, see [docs/server.md](docs/server.md).
 
 Run the commands from the project folder, because that is where `.env` and `data/` are. Copying
 works only while `cupea jobs copy` is running.

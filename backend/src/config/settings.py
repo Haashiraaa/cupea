@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # The API (cupea jobs api)
     jwt_secret: str = ""  # signs login tokens
     jwt_expire_minutes: int = Field(default=30 * 24 * 60, ge=1)  # a login lasts 30 days
-    sign_up_open: bool = False  # the first account can always be made; more only when this is true
+    signup_limit: int = Field(default=1, ge=0)  # how many accounts there may be; 0 means no limit
     cookie_secure: bool = False  # true once the server is reached over https
     cors_origins: list[str] = ["http://localhost:5173", "https://localhost"]  # development, the Android app
     api_host: str = "127.0.0.1"

@@ -81,8 +81,7 @@ def server_error(request: Request, exc: Exception) -> JSONResponse:
 
 def health(db: Session = Depends(get_db)) -> HealthOut:
     """Says Cupea is running, and whether the app may offer to make an account."""
-    open_now = get_settings().sign_up_open or queries.count_users(db) == 0
-    return HealthOut(status="ok", version=version(), sign_up_open=open_now)
+    return HealthOut(status="ok", version=version(), sign_up_open=queries.has_room(db, get_settings().signup_limit))
 
 
 app = create_app()
