@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.3.0...cupea-v0.4.0) (2026-12-27)
+
+
+### Features
+
+* copies are exactly the same, with formatting, links, pictures and files ([#12](https://github.com/Haashiraaa/cupea/issues/12)) ([21415c2](https://github.com/Haashiraaa/cupea/commit/21415c2eca9b42a2bb1de522224e913b6e6496cd))
+
 ## [0.3.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.2.1...cupea-v0.3.0) (2026-12-27)
 
 
