@@ -1,0 +1,10 @@
+    topResumedActivity=ActivityRecord{346c2dd u0 com.kaixisblock.cupea/.MainActivity t8}
+  ResumedActivity: ActivityRecord{346c2dd u0 com.kaixisblock.cupea/.MainActivity t8}
+  mCurrentFocus=Window{9127672 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}
+  mCurrentFocus=Window{4709017 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mShowingDream=false mDreamingLockscreen=false
+  mCurrentFocus=Window{9127672 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mShowingDream=false mDreamingLockscreen=false
+  mWakefulness=Awake

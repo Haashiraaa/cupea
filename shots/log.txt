@@ -1,0 +1,400 @@
+12-27 11:17:26.059  1407  4051 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:26.069  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-27 11:17:26.077  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.smartsetup#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.083  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.assistant.ampactions#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.087  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.088  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-27 11:17:26.090  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.pronunciationlearning#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.108  1407  4051 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:26.109  1407  4051 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:26.110  1407  4051 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.111  1407  4051 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:26.112  1407  4051 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:26.113  1407  4051 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:26.116  1407  4051 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.120  1407  4051 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:26.126  1407  4994 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:26.130  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-27 11:17:26.135   521   611 D ActivityManager: freezing 4110 com.google.android.projection.gearhead:shared
+12-27 11:17:26.152  1466  1466 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 11:17:26.166   336  3010 I netd    : tetherGetStats() -> {[]} <0.54ms>
+12-27 11:17:26.174  1407  4545 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:26.178  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-27 11:17:26.182  1407  4545 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:26.185  1407  4994 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:26.187  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-27 11:17:26.187  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-27 11:17:26.187  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-27 11:17:26.196  1407  4545 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.197  1407  4545 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:26.203  1407  4545 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:26.203  1407  4545 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:26.205  1407  4545 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.211   336  3010 I netd    : bandwidthSetGlobalAlert(2097152) <0.17ms>
+12-27 11:17:26.213   336  3010 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.71ms>
+12-27 11:17:26.214   336  3010 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.49ms>
+12-27 11:17:26.221  1407  4545 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:26.232  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-27 11:17:26.235  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-27 11:17:26.242  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-27 11:17:26.248  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-27 11:17:26.256  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-27 11:17:26.258  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-27 11:17:26.261  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-27 11:17:26.285  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-27 11:17:26.324  1407  5106 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:26.324  1407  5106 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:26.324  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.324  1407  5106 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:26.324  1407  5106 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:26.324  1407  5106 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:26.325  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.325  1407  5106 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:26.328  4840  4879 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.onegoogle#com.google.android.googlequicksearchbox
+12-27 11:17:26.339  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-27 11:17:26.348  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.proactive_widgets_startup.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.350  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.googleapp.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.351  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.ar.sceneviewer.android.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.353  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.assistant.platform.ondevice.fulfillment.server.pop.user#com.google.android.googlequicksearchbox which doesn't use ProcessS
+12-27 11:17:26.355  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.assistant.mobile.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:26.356  4840  4865 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.googlequicksearchbox
+12-27 11:17:26.368  4840  4879 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consent.flows.footprints#com.google.android.googlequicksearchbox
+12-27 11:17:26.376  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-27 11:17:26.397  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-27 11:17:26.430  1755  2313 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-27 11:17:26.476  1755  2313 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-27 11:17:26.507   521   611 D ActivityManager: freezing 2531 com.android.chrome
+12-27 11:17:26.508   521   611 D ActivityManager: freezing 1769 com.google.android.youtube
+12-27 11:17:26.523  4444  4563 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.onegoogle#com.google.android.apps.messaging
+12-27 11:17:26.533  4444  4551 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@d52f4f2
+12-27 11:17:26.536  4444  4444 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.messaging.auto#com.google.android.apps.messaging which doesn't use ProcessStable flags.
+12-27 11:17:26.588  4840  4865 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.search.rendering.xuikit.device#com.google.android.googlequicksearchbox
+12-27 11:17:26.614  1407  1494 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:26.662  4241  4251 I gs.intelligence: Background concurrent copying GC freed 97762(4606KB) AllocSpace objects, 5(1312KB) LOS objects, 49% free, 5730KB/11MB, paused 54us,17us total 209.318ms
+12-27 11:17:26.733  1407  5106 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:26.736  1407  5106 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:26.736  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.772  1551  1774 I SP      : <==== Finishing job {m:b:u:l, fg}, 2283 ms. elapsed since start
+12-27 11:17:26.772  1551  1774 I SuperpacksForegroundTaskService: SuperpacksForegroundTaskService.finishJob():54 SuperpacksForegroundTaskService.finishJob()
+12-27 11:17:26.773  1755  2321 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 329 seconds.
+12-27 11:17:26.774  1407  5106 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:26.774  1407  5106 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:26.774  1407  5106 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:26.776  1755  2322 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-27 11:17:26.776  1755  2322 I FedAssExpListener: Successfully processed experiments changed.
+12-27 11:17:26.776  1755  2322 I A       : NGA enabled in interactor.
+12-27 11:17:26.777  1755  2321 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-27 11:17:26.792  1755  2639 W SearchServiceCore: Abort, client detached.
+12-27 11:17:26.793  1023  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-27 11:17:26.793  1023  1321 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-27 11:17:26.794  1551  1774 I SP      : Download stopped: delight:main_en_840_2022102600_1, succeeded foreground, size: 20290852
+12-27 11:17:26.800  1755  2298 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-27 11:17:26.821  1755  2321 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-27 11:17:26.833  4444  4577 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:26.836  4444  4551 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@b18304a
+12-27 11:17:26.837  4444  4563 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.apps.messaging
+12-27 11:17:26.849  1466  2826 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-27 11:17:26.850  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@6b6a431
+12-27 11:17:26.850  1466  2636 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-27 11:17:26.867  1551  1645 I SuperDelight: SuperDelightUnpacker$UnpackCancellableTask.execute():102 UnpackCancellableTask#execute(): fst-decompress /data/user/0/com.google.android.inputmethod.latin/files/superpacks/d
+12-27 11:17:26.870  4840  4879 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.notifications#com.google.android.googlequicksearchbox
+12-27 11:17:26.874  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.875  1407  1494 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:26.875  1466  5010 W Icing   : No valid account for uploading user actions
+12-27 11:17:26.876  1407  1494 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:26.880  1407  5106 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:26.883  1407  1417 I .gms.persistent: Background young concurrent copying GC freed 199591(7968KB) AllocSpace objects, 25(1276KB) LOS objects, 16% free, 29MB/34MB, paused 129us,19us total 851.039ms
+12-27 11:17:26.899  1407  4545 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:26.907  4444  4525 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:26.910  1466  5010 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 11:17:26.911  1407  4545 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:26.917  1466  5010 W Icing   : No valid account for uploading user actions
+12-27 11:17:26.922  1407  4545 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.924  1407  4545 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:26.933  1407  4545 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:26.933  1407  4545 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:26.933  1466  5010 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 11:17:26.934  1466  5010 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-27 11:17:26.936  1407  4545 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:26.942  1407  4545 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:26.955  1407  1493 W BpBinder: Large outgoing transaction of 323636 bytes, interface descriptor , code 4
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-27 11:17:26.962  1755  2313 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-27 11:17:26.980  1407  3473 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.008  1407  3473 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.009  1755  2321 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 329 seconds.
+12-27 11:17:27.014  1466  5010 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-27 11:17:27.014  1755  2322 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-27 11:17:27.014  1755  2322 I FedAssExpListener: Successfully processed experiments changed.
+12-27 11:17:27.016  1407  3473 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.021  1466  5010 W Icing   : No valid account for uploading user actions
+12-27 11:17:27.026  1407  4084 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 623570]
+12-27 11:17:27.026  1466  5010 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 11:17:27.032  1466  5010 W Icing   : No valid account for uploading user actions
+12-27 11:17:27.033  4840  4865 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.personalization.footprints#com.google.android.googlequicksearchbox
+12-27 11:17:27.044  1407  4545 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:27.044  1407  4545 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:27.044  1407  4545 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.044  1407  4545 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:27.045  1407  4545 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:27.045  1407  4545 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:27.045  1407  4545 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.045  1407  4545 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:27.047  1755  2321 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-27 11:17:27.048  1755  2310 I A       : NGA enabled in interactor.
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-27 11:17:27.052  1755  2321 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-27 11:17:27.111  1407  4993 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.120  1466  2826 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-27 11:17:27.127  1466  2636 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-27 11:17:27.140  1407  4993 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.147  1466  5010 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 11:17:27.148  1466  5010 I Icing   : Indexing done com.google.android.gms-apps
+12-27 11:17:27.149  1466  5010 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-27 11:17:27.161  1407  4993 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.163   521   530 I system_server: Background concurrent copying GC freed 431843(21MB) AllocSpace objects, 12(1936KB) LOS objects, 47% free, 26MB/50MB, paused 33us,111us total 186.273ms
+12-27 11:17:27.169   521   531 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.
+12-27 11:17:27.169   521   531 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 11:17:27.196  1466  1466 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApi
+12-27 11:17:27.196  4444  4563 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.search.rendering.xuikit.device#com.google.android.apps.messaging
+12-27 11:17:27.212  1407  5106 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:27.212  1407  5106 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:27.215  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.216  1755  2639 W SearchServiceCore: Abort, client detached.
+12-27 11:17:27.216  1407  5106 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:27.216  1407  5106 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:27.216  1407  5106 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:27.217  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.217  1407  5106 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:27.230  1466  5010 W Icing   : No valid account for uploading user actions
+12-27 11:17:27.237  1407  3134 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 623781]
+12-27 11:17:27.251  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@9f7af0
+12-27 11:17:27.262  4444  4444 I PhenotypeBackgroundRecv: Skipping com.google.lighter.android#com.google.android.apps.messaging which doesn't use ProcessStable flags.
+12-27 11:17:27.265  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@d3e538f
+12-27 11:17:27.268  4444  4444 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.apps.messaging which doesn't use ProcessStable flags.
+12-27 11:17:27.268  1466  5010 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 11:17:27.269  1466  5010 W Icing   : No valid account for uploading user actions
+12-27 11:17:27.279  1466  5010 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 11:17:27.281  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@a5699ab
+12-27 11:17:27.282  4444  4525 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.notifications.platform#com.google.android.apps.messaging
+12-27 11:17:27.284  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@79761c6
+12-27 11:17:27.297  4444  4525 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:27.317  1407  1494 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.318  4444  4525 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+12-27 11:17:27.320  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@9537dd9
+12-27 11:17:27.324  1407  1494 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.330  1407  1494 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.333   521  2128 W JobScheduler: Job didn't exist in JobStore: 1b706f1 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-27 11:17:27.335  1755  1755 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-27 11:17:27.341   521  2222 W JobScheduler: Job didn't exist in JobStore: 57fdaeb #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-27 11:17:27.368  1407  2068 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 623912]
+12-27 11:17:27.381  1755  2846 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:27.389  1755  1755 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-27 11:17:27.400  1407  5106 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:27.400  1407  5106 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:27.402  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.402  1407  5106 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:27.402  1407  5106 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:27.402  1407  5106 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:27.402  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.402  1407  5106 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:27.411  1407  3404 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.434  4444  4563 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.surveys#com.google.android.apps.messaging
+12-27 11:17:27.437  1407  3404 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.440   336  3010 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-27 11:17:27.442  4444  4525 I BugleRcsProvisioning: RcsProvisioningTrigger: Schedule provisioning on system binding.
+12-27 11:17:27.442  4444  4525 I BugleRcsProvisioning: scheduleProvisioning using legacy code path
+12-27 11:17:27.442  4444  4525 W BugleRcsEngine: [44] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:
+12-27 11:17:27.443  4444  4525 I BugleRcsProvisioning: RcsProvisioningTrigger: DR is active, initializing DR provisioning. DUAL_REG
+12-27 11:17:27.443  4444  4563 W BugleRcsEngine: [56] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:
+12-27 11:17:27.443  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.rcsprovisioning.RcsProvisioningBroadcastReceiver@6d60f11
+12-27 11:17:27.443  4444  4563 I BugleRcsEngine: [56] zzm.run: Skipping provisioning scheduling since RCS is disabled
+12-27 11:17:27.445  4444  4551 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@2b3e6a3
+12-27 11:17:27.445  4444  4573 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@799f602
+12-27 11:17:27.446  4444  4563 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.apps.messaging
+12-27 11:17:27.451   336  3010 I netd    : bandwidthSetGlobalAlert(2097152) <0.07ms>
+12-27 11:17:27.451  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.soundsearch.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:27.461  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.assistant.invocation.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:27.462  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.soundsearch.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:27.463  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.googleapp.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:27.464  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:27.465  1407  3404 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.469  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.vr.c9#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:27.477  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.lens.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:27.580  1407  4993 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-27 11:17:27.673  1407  1417 I .gms.persistent: Background concurrent copying GC freed 544830(19MB) AllocSpace objects, 8(300KB) LOS objects, 49% free, 19MB/39MB, paused 16us,23us total 468.074ms
+12-27 11:17:27.701  1755  2298 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:27.701  1755  1755 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 358 seconds.
+12-27 11:17:27.764  4444  4525 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:27.770  5135  5135 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThrea
+12-27 11:17:27.771  5135  5135 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 11:17:27.774  1407  3134 W CCTFlatFileLogStore: Excessive logging: 256 events, 132957 bytes from log source PHENOTYPE last 11s
+12-27 11:17:27.779   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 11:17:27.779  5135  5137 I Gralloc4: mapper 4.x is not supported
+12-27 11:17:28.002     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-27 11:17:27.782  1466  5010 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-27 11:17:27.793  1466  5010 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-27 11:17:27.794  1466  5010 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-27 11:17:27.837  4444  4563 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:27.844  1407  4994 W BpBinder: Large outgoing transaction of 323636 bytes, interface descriptor , code 4
+12-27 11:17:27.859  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-27 11:17:27.900  1755  2846 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:27.904  1755  1755 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 358 seconds.
+12-27 11:17:27.919  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-27 11:17:27.937  1407  5106 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-27 11:17:27.939  1407  5106 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-27 11:17:27.941  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.943  1407  5106 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-27 11:17:27.944  1407  5106 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-27 11:17:27.944  4840  4879 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.appactions.serviceengine.api#com.google.android.googlequicksearchbox
+12-27 11:17:27.963  1407  5106 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-27 11:17:27.976  1407  5106 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-27 11:17:27.977  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-27 11:17:27.977  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-27 11:17:27.977  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-27 11:17:27.977  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-27 11:17:27.977  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-27 11:17:27.977  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-27 11:17:27.987   521   611 D ActivityManager: freezing 3938 com.google.android.rkpdapp
+12-27 11:17:27.988  1407  5106 I NamespaceManager: Package 1 name not found! Using module version.
+12-27 11:17:27.977  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-27 11:17:27.991  1755  2310 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-27 11:17:28.001  1755  1755 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 358 seconds.
+12-27 11:17:28.042  1755  1755 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 358 seconds.
+12-27 11:17:28.063   521   550 D ActivityManager: sync unfroze 4415 com.google.android.marvin.talkback for 3
+12-27 11:17:28.074  1755  2322 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 328 seconds.
+12-27 11:17:28.077  4415  5141 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10138; state: ENABLED
+12-27 11:17:28.084   521   617 I RescueParty: Starting to observe: [android], updated namespace: clipboard
+12-27 11:17:28.088   521   550 D ActivityManager: sync unfroze 4110 com.google.android.projection.gearhead:shared for 3
+12-27 11:17:28.089   521   549 I PackageWatchdog: Syncing state, reason: observing new packages
+12-27 11:17:28.090   521   521 I PackageWatchdog: Syncing health check requests for packages: {}
+12-27 11:17:28.090   521   521 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-27 11:17:28.090   521   549 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-27 11:17:28.090   521   549 I PackageWatchdog: Syncing state, reason: updated observers
+12-27 11:17:28.090   521   549 I PackageWatchdog: Saving observer state to file
+12-27 11:17:28.092  4110  4110 D PhenotypeContext: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-27 11:17:28.092   521   521 I ExplicitHealthCheckController: Explicit health check service is bound
+12-27 11:17:28.093   521   521 I PackageWatchdog: Syncing health check requests for packages: {}
+12-27 11:17:28.093   521   521 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-27 11:17:28.093   521   521 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-27 11:17:28.093   521   521 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-27 11:17:28.093   521   521 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-27 11:17:28.093   521   521 I PackageWatchdog: Syncing health check requests for packages: {}
+12-27 11:17:28.093   521   521 D ExplicitHealthCheckController: Getting health check supported packages
+12-27 11:17:28.095   521  1963 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-27 11:17:28.095   521  1963 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-27 11:17:28.095   521  1963 D ExplicitHealthCheckController: Getting health check requested packages
+12-27 11:17:28.104  1755  2313 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-27 11:17:28.104  1755  2313 I FedAssExpListener: Successfully processed experiments changed.
+12-27 11:17:28.105  1755  2321 I A       : NGA enabled in interactor.
+12-27 11:17:28.105  1755  2322 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-27 11:17:28.108  1755  2322 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-27 11:17:28.111   521  2324 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-27 11:17:28.111   521  2324 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-27 11:17:28.115  1466  5010 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-27 11:17:28.116  1466  5010 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-27 11:17:28.330     0     0 I logd    : logdr: UID=2000 GID=2000 PID=5138 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-27 11:17:28.120  1466  5010 I Icing   : Indexing done com.google.android.gms-apps
+12-27 11:17:28.128   521  2324 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-27 11:17:28.129  1466  2636 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-27 11:17:28.131  1466  2826 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-27 11:17:28.132   521  2260 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10138; state: ENABLED
+12-27 11:17:28.138  1755  2628 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-27 11:17:28.141  1755  1755 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 358 seconds.
+12-27 11:17:28.144  4110  5144 W gearhead:shared: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-27 11:17:28.144  4110  5144 W gearhead:shared: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 11:17:28.144  4110  5144 W gearhead:shared: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 11:17:28.173  4241  4241 D CompatibilityChangeReporter: Compat change id reported: 119147584; UID 10118; state: ENABLED
+12-27 11:17:28.174  1466  5010 W Icing   : No valid account for uploading user actions
+12-27 11:17:28.192   521  2260 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10123; state: ENABLED
+12-27 11:17:28.201  1755  2639 W SearchServiceCore: Abort, client detached.
+12-27 11:17:28.203  1755  2833 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-27 11:17:28.210  1466  5010 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-27 11:17:28.219  4840  4865 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.notifications.platform#com.google.android.googlequicksearchbox
+12-27 11:17:28.227  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.webglide.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-27 11:17:28.228  4840  4840 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.lens.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
