@@ -19,7 +19,7 @@ export function SignUp() {
   });
   const wrong = fieldProblems(send.error);
   return (
-    <Sheet title="Create account" back="/">
+    <Sheet title="Create account" back="/" bot="small">
       <Form<keyof Values> onSend={(values) => send.mutate(values)} foot={
         <>
           <Problem error={send.error} />

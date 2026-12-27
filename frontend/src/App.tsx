@@ -74,7 +74,7 @@ const Waiting = () => <div role="status" aria-label="Loading" className="min-h-d
 function Trouble({ error, again }: { error: Error; again: () => void }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col items-center justify-center gap-8 px-8 text-center">
-      <Bot className="h-40" />
+      <Bot asleep className="h-40" />
       <p role="alert" className="text-lg">{error.message}</p>
       <Button onClick={again}>Try again</Button>
       {inApp && <TextLink to="/server">Use another server</TextLink>}

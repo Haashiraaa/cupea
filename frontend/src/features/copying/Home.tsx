@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 
 import { api } from "@/api/http";
 import { routeQuery } from "@/api/queries";
 import type { Picked, Route } from "@/api/types";
+import { Letter } from "@/components/Letter";
 import { DownIcon, UserIcon } from "@/components/icons";
 import { Update } from "@/features/app/Update";
 import { ago } from "@/lib/dates";
@@ -22,6 +24,7 @@ export function Home({ draft }: { draft: Draft }) {
   });
   const { sources, destination } = withDraft(route.data, draft);
   const on = route.data?.enabled ?? false;
+  const fresh = useFresh(route.data?.last_copied_at);
   const problem = turn.error ?? route.error;
   return (
     <main className="flex min-h-dvh flex-col">
@@ -34,15 +37,18 @@ export function Home({ draft }: { draft: Draft }) {
           <Side to="/from" label="From" channels={sources} missing="Pick channels" tone="text-sky" className="pt-2 pb-14" />
         </div>
         <div className="pointer-events-none absolute inset-x-0 -bottom-10 z-10 mx-auto flex max-w-120 justify-end px-8">
-          <button type="button" aria-label={on ? "Stop copying" : "Start copying"} disabled={!route.data || turn.isPending} onClick={() => turn.mutate(!on)}
-            className={`pointer-events-auto flex size-20 items-center justify-center overflow-hidden rounded-full border-4 transition-colors ${arrowLook(on, !!route.data)}`}>
-            <span className={route.data?.state === "copying" ? "animate-fall" : ""}><DownIcon /></span>
-          </button>
+          <div className={`relative size-20 ${route.data?.state === "copying" ? "listens" : ""}`}>
+            {fresh && <div key={fresh} aria-hidden className="card-falls absolute inset-0 flex items-center justify-center"><Letter /></div>}
+            <button type="button" aria-label={on ? "Stop copying" : "Start copying"} disabled={!route.data || turn.isPending} onClick={() => turn.mutate(!on)}
+              className={`pointer-events-auto relative flex size-20 items-center justify-center overflow-hidden rounded-full border-4 transition enabled:active:scale-90 ${arrowLook(on, !!route.data)}`}>
+              <span className={route.data?.state === "copying" ? "animate-fall" : ""}><DownIcon /></span>
+            </button>
+          </div>
         </div>
       </section>
       <section className="flex flex-1 basis-0 flex-col bg-night">
         <div className="mx-auto flex w-full max-w-120 flex-1 flex-col">
-          <Side to="/to" label="To" channels={destination && [destination]} missing="Pick your channel" tone="text-mist" className="pt-14 pb-4" />
+          <Side key={fresh} to="/to" label="To" channels={destination && [destination]} missing="Pick your channel" tone="text-mist" className={`pt-14 pb-4 ${fresh ? "got-one" : ""}`} />
           <div role="status" className="min-h-14 px-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] leading-6 text-mist">
             {problem ? <span className="text-warn">{problem.message}</span> : route.data && <Status route={route.data} />}
           </div>
@@ -50,6 +56,13 @@ export function Home({ draft }: { draft: Draft }) {
       </section>
     </main>
   );
+}
+
+/** When the newest message was copied, but only once one was copied while this screen is open. */
+function useFresh(last: string | null | undefined): string | undefined {
+  const [opened, setOpened] = useState<string | null>();
+  if (opened === undefined && last !== undefined) setOpened(last);
+  return last && opened !== undefined && last !== opened ? last : undefined;
 }
 
 const arrowLook = (on: boolean, ready: boolean) => {
