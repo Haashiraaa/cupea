@@ -1,0 +1,250 @@
+12-27 11:10:45.584   525   552 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.power.PowerManagerService took to complete: 0ms
+12-27 11:10:45.625   832   876 V WindowManagerShell: Track 0 became idle
+12-27 11:10:45.626   832   876 V WindowManagerShell: All active transition animations finished
+12-27 11:10:45.855  3355  3406 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.kaixisblock.cupea/app_webview/variations_seed_new"
+12-27 11:10:45.855  3355  3406 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.kaixisblock.cupea/app_webview/variations_seed"
+12-27 11:10:45.960   525   542 V WindowManager: Sent Transition #8 createdAt=12-27 11:10:44.982 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.kaix
+12-27 11:10:45.960   525   542 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-27 11:10:45.960   525   542 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{dbbf063 Task{c4c039 #8 type=standard A=10192:com.kaixisblock.cupea}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xf24e529 sb=Rect(0, 0 - 108
+12-27 11:10:46.104   833   833 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.kaixisblock.cupea, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-27 11:10:46.318  3355  3447 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kaixisblock.cupea/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-27 11:10:46.319  3355  3447 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kaixisblock.cupea/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-27 11:10:46.470   525   553 I ActivityManager: Start proc 3451:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.kaixisblock.cupea/org.chromium.content.app.SandboxedProcessService0:0}
+12-27 11:10:46.695  3355  3355 D Capacitor: Starting BridgeActivity
+12-27 11:10:46.758   525   542 V WindowManager: Finish Transition #8: created at 12-27 11:10:44.982 collect-started=0.023ms request-sent=6.444ms started=7.769ms ready=325.368ms sent=328.567ms finished=579.286ms
+12-27 11:10:46.765   525   801 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.kaixisblock.cupea, mAppProcessToken='null'}
+12-27 11:10:46.814  1044  1044 D CarrierSvcBindHelper: onPackageAdded: com.kaixisblock.cupea
+12-27 11:10:46.931  1044  1365 D ImsResolver: maybeAddedImsService, packageName: com.kaixisblock.cupea
+12-27 11:10:47.094   525  2366 D CoreBackPreview: Window{2e63732 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f3d9a3a, mPriority=0, mIsA
+12-27 11:10:47.252  1044  1044 D CarrierSvcBindHelper: onPackageModified: com.kaixisblock.cupea
+12-27 11:10:47.287  1044  1365 D ImsResolver: maybeAddedImsService, packageName: com.kaixisblock.cupea
+12-27 11:10:47.340   525   539 I WindowManager: finishDrawing of relaunch: Window{2e63732 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity} 567ms
+12-27 11:10:47.410   525   542 I ActivityTaskManager: Displayed com.kaixisblock.cupea/.MainActivity for user 0: +2s427ms
+12-27 11:10:47.411   525  2366 D CoreBackPreview: Window{1fcb206 u0 Splash Screen com.kaixisblock.cupea}: Setting back callback null
+12-27 11:10:47.411   525   539 W InputManager-JNI: Input channel object '1fcb206 Splash Screen com.kaixisblock.cupea (client)' was disposed without first being removed with the input manager!
+12-27 11:10:47.502   525  2366 D CoreBackPreview: Window{2e63732 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}: Setting back callback null
+12-27 11:10:47.519   525   539 W InputManager-JNI: Input channel object '2e63732 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity (client)' was disposed without first being removed with the input manager!
+12-27 11:10:47.536   525   545 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-27 11:10:47.660   525  1100 D CoreBackPreview: Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1df6f5a, mPriority=0, mIsA
+12-27 11:10:47.822   525  2666 I ImeTracker: com.kaixisblock.cupea:f9432b4a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 11:10:47.822   525  2666 I ImeTracker: com.kaixisblock.cupea:f9432b4a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 11:10:47.875  1451  3243 W gle.android.gms: Accessing hidden method Landroid/os/PowerManager;->isLightDeviceIdleMode()Z (max-target-s, reflection, denied)
+12-27 11:10:47.906  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
+12-27 11:10:48.018  1410  1880 W .gms.persistent: Accessing hidden method Landroid/os/PowerManager;->isLightDeviceIdleMode()Z (max-target-s, reflection, denied)
+12-27 11:10:48.343  1689  1689 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.kaixisblock.cupea], userId:[0], reason:[package is added.].
+12-27 11:10:48.357  1689  1689 I AiAiEcho: AppFetcherImpl onPackageChanged com.kaixisblock.cupea.
+12-27 11:10:48.358  1689  3245 I AiAiEcho: AppIndexer Package:[com.kaixisblock.cupea] UserProfile:[0] Enabled:[true].
+12-27 11:10:48.358  1689  3245 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.kaixisblock.cupea], userId:[0], reason:[package is updated.].
+12-27 11:10:51.017   525  3944 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.power.PowerManagerService
+12-27 11:10:51.017   525  3944 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.power.PowerManagerService took to complete: 0ms
+12-27 11:10:52.258  3355  4067 D ProfileInstaller: Installing profile for com.kaixisblock.cupea
+12-27 11:11:02.330  1451  4180 I BlockstoreStorage: Clearing Blockstore Data for package com.kaixisblock.cupea [CONTEXT service_id=258 ]
+12-27 11:11:02.346  1410  4731 I FontLog : Package com.kaixisblock.cupea has no metadata [CONTEXT service_id=132 ]
+12-27 11:11:19.443   525   539 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.kaixisblock.cupea/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-27 11:11:19.445   832   876 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}
+12-27 11:11:22.907  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x11(Uri) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initial
+12-27 11:11:22.914  3355  3355 I ImeTracker: com.kaixisblock.cupea:d51eacf2: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-27 11:11:22.916  3355  3355 D InputMethodManager: showSoftInput() view=com.getcapacitor.CapacitorWebView{d057e8c VFEDHVC.. .F...... 0,0-1080,2209 #7f0800c2 app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 11:11:22.922  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x11(Uri) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0
+12-27 11:11:22.971  1564  1564 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x11(Uri) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCa
+12-27 11:11:23.040  5369  5369 W .gms.persistent: Accessing hidden method Landroid/os/PowerManager;->isLightDeviceIdleMode()Z (max-target-s, reflection, denied)
+12-27 11:11:23.048   525  1702 D CoreBackPreview: Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fb7cc54, mPriority=0, mIsA
+12-27 11:11:24.519  3355  3355 I ImeTracker: com.kaixisblock.cupea:d51eacf2: onShown
+12-27 11:11:28.623  3355  3355 I ImeTracker: com.kaixisblock.cupea:7bd081dc: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-27 11:11:28.661  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
+12-27 11:11:28.675  3355  3355 I ImeTracker: com.kaixisblock.cupea:a3db8be2: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-27 11:11:28.675   525  2366 I ImeTracker: com.kaixisblock.cupea:a3db8be2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 11:11:28.676  3355  3355 I ImeTracker: com.kaixisblock.cupea:7bd081dc: onHidden
+12-27 11:11:28.688   525  2141 D CoreBackPreview: Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@606bec0, mPriority=0, mIsA
+12-27 11:11:31.121  5443  5702 W gle.android.gms: Accessing hidden method Landroid/os/PowerManager;->isLightDeviceIdleMode()Z (max-target-s, reflection, denied)
+12-27 11:11:36.425   525  2593 I ActivityManager: Force stopping com.kaixisblock.cupea appid=10192 user=0: from pid 5851
+12-27 11:11:36.426   525  2593 I ActivityManager: Killing 3355:com.kaixisblock.cupea/u0a192 (adj 0): stop com.kaixisblock.cupea due to from pid 5851
+12-27 11:11:36.428   525  2593 W ActivityTaskManager: Force removing ActivityRecord{dbcd000 u0 com.kaixisblock.cupea/.MainActivity t8 f}}: app died, no saved state
+12-27 11:11:36.429   832   876 V WindowManagerShell: Transition requested: android.os.BinderProxy@bc8138c TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.kaix
+12-27 11:11:36.479   525  1499 V ActivityManager: Got obituary of 3355:com.kaixisblock.cupea
+12-27 11:11:36.480   525   539 I WindowManager: WIN DEATH: Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}
+12-27 11:11:36.480   525   539 W InputManager-JNI: Input channel object '239ba71 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity (client)' was disposed without first being removed with the input manager!
+12-27 11:11:36.487   525   594 I ImeTracker: com.kaixisblock.cupea:c2410afa: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-27 11:11:36.487   525   594 I ImeTracker: com.kaixisblock.cupea:c2410afa: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 11:11:36.498  1044  1044 D CarrierSvcBindHelper: onHandleForceStop: [com.kaixisblock.cupea]
+12-27 11:11:36.499   525   545 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-27 11:11:36.550   525   546 W WindowManager: Failed to deliver inset control state change to w=Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity EXITING}
+12-27 11:11:36.550   525   546 W WindowManager: android.os.DeadObjectException
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.WindowAnimator.animate(WindowAnimator.java:202)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.WindowAnimator.lambda$new$1(WindowAnimator.java:99)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.WindowAnimator.$r8$lambda$aHNu1uhcqxihX5NZc4McDDQPAyw(WindowAnimator.java:0)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.wm.WindowAnimator$$ExternalSyntheticLambda1.doFrame(R8$$SyntheticClass:0)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1337)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1348)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.view.Choreographer.doCallbacks(Choreographer.java:952)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.view.Choreographer.doFrame(Choreographer.java:878)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1322)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.os.Looper.loop(Looper.java:294)
+12-27 11:11:36.550   525   546 W WindowManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-27 11:11:36.550   525   546 W WindowManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-27 11:11:36.711   525  2674 I ActivityTaskManager: Add Task{c4c039 #8 type=standard A=10192:com.kaixisblock.cupea} to hidden list because adding Task{e99eaf9 #9 type=standard A=10192:com.kaixisblock.cupea}
+12-27 11:11:36.724   525  2674 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.kaixisblock.cupea/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-27 11:11:36.746   338   338 D Zygote  : Forked child process 5868
+12-27 11:11:36.757   525  2366 D CoreBackPreview: Window{dab47bb u0 Splash Screen com.kaixisblock.cupea}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2990031, mPriority=0, mIsAnimationCallback=fals
+12-27 11:11:36.759  5868  5868 I ixisblock.cupea: Using CollectorTypeCC GC.
+12-27 11:11:36.759  5868  5868 W ixisblock.cupea: Unexpected CPU variant for x86: x86_64.
+12-27 11:11:36.759  5868  5868 W ixisblock.cupea: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 11:11:36.760   525   553 I ActivityManager: Start proc 5868:com.kaixisblock.cupea/u0a192 for next-top-activity {com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}
+12-27 11:11:36.766  5868  5868 E ixisblock.cupea: Not starting debugger since process cannot load the jdwp agent.
+12-27 11:11:36.932  5868  5868 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-27 11:11:36.932  5868  5868 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-27 11:11:36.947  5868  5868 D nativeloader: Configuring clns-6 for other apk /data/app/~~3GWqJEi9TlCLbEqNPlSBNA==/com.kaixisblock.cupea-aomIoAztHCmjqeil51xVig==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~3GWqJEi9TlCLbEqNPlSBN
+12-27 11:11:36.955  5868  5868 V GraphicsEnvironment: Currently set values for:
+12-27 11:11:36.955  5868  5868 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-27 11:11:36.955  5868  5868 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-27 11:11:36.955  5868  5868 V GraphicsEnvironment: ANGLE GameManagerService for com.kaixisblock.cupea: false
+12-27 11:11:36.955  5868  5868 V GraphicsEnvironment: com.kaixisblock.cupea is not listed in per-application setting
+12-27 11:11:36.955  5868  5868 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 11:11:36.958   525  2366 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 5868
+12-27 11:11:37.232  5868  5886 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-27 11:11:37.233  5868  5886 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-27 11:11:37.234  5868  5886 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-27 11:11:37.334   525   545 W WindowManager: Failed to deliver inset control state change to w=Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity EXITING}
+12-27 11:11:37.334   525   545 W WindowManager: android.os.DeadObjectException
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:811)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:756)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:115)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.continueLayout(WindowSurfacePlacer.java:97)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.ActivityTaskManagerService.continueWindowLayout(ActivityTaskManagerService.java:4660)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.ActivityRecord.activityPaused(ActivityRecord.java:6353)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.wm.ActivityRecord$1.run(ActivityRecord.java:996)
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.os.Looper.loop(Looper.java:294)
+12-27 11:11:37.334   525   545 W WindowManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-27 11:11:37.334   525   545 W WindowManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-27 11:11:37.334   832   876 V WindowManagerShell: onTransitionReady android.os.BinderProxy@bc8138c: {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@6e1619e} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)
+12-27 11:11:37.334   832   876 V WindowManagerShell: Playing animation for (#10)android.os.BinderProxy@bc8138c@0
+12-27 11:11:37.334   832   876 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@c86fba5
+12-27 11:11:37.336   832   876 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@cc39b7a
+12-27 11:11:37.336   832   876 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@3048f2b
+12-27 11:11:37.336   832   876 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@2d23f88
+12-27 11:11:37.336   832   876 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@e10ad21
+12-27 11:11:37.336   832   876 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@a5ff546
+12-27 11:11:37.336   832   876 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@1baf307
+12-27 11:11:37.336   832   876 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@6e1619e} m=OPEN f=MOVE_TO_TOP leash=
+12-27 11:11:37.336   832   876 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=
+12-27 11:11:37.336   832   876 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.ne
+12-27 11:11:37.336   832   876 V WindowManagerShell:  Delegate animation for #10 to null
+12-27 11:11:37.336   832   876 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@ff777a0
+12-27 11:11:37.336   832   876 V WindowManagerShell: start default transition animation, info = {id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@6e1619e} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xc3b
+12-27 11:11:37.337   832   876 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b9a0676 animAttr=0xb type=CLOSE isEntrance=false
+12-27 11:11:37.339   525   542 V WindowManager: Sent Transition #10 createdAt=12-27 11:11:36.428 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.k
+12-27 11:11:37.339   525   542 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-27 11:11:37.339   525   542 V WindowManager:     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{5af3f9b Task{e99eaf9 #9 type=standard A=10192:com.kaixisblock.cupea}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x3180a4c sb=Rect(
+12-27 11:11:37.367   832   876 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@2897f50 animAttr=0xa type=CLOSE isEntrance=true
+12-27 11:11:37.371  5868  5868 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-27 11:11:37.371   832   876 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@ff777a0
+12-27 11:11:37.381   832   876 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#10)android.os.BinderProxy@bc8138c@0
+12-27 11:11:37.383   525   546 W WindowManager: Failed to deliver inset control state change to w=Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity EXITING}
+12-27 11:11:37.383   525   546 W WindowManager: android.os.DeadObjectException
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:811)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:756)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:115)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer$Traverser.run(WindowSurfacePlacer.java:57)
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.os.Looper.loop(Looper.java:294)
+12-27 11:11:37.383   525   546 W WindowManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-27 11:11:37.383   525   546 W WindowManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-27 11:11:37.388   525   542 V WindowManager: Finish Transition #10: created at 12-27 11:11:36.428 collect-started=0.019ms request-sent=0.066ms started=10.005ms ready=808.722ms sent=905.349ms finished=954.99ms
+12-27 11:11:37.403   525  2676 W WindowManager: Exception thrown during dispatchAppVisibility Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity EXITING}
+12-27 11:11:37.403   525  2676 W WindowManager: android.os.DeadObjectException
+12-27 11:11:37.403   525  2676 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-27 11:11:37.403   525  2676 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-27 11:11:37.420   832   876 V WindowManagerShell: Track 0 became idle
+12-27 11:11:37.420   832   876 V WindowManagerShell: All active transition animations finished
+12-27 11:11:37.440  5868  5868 I WebViewFactory: Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
+12-27 11:11:37.450  5868  5868 W ziparchive: Unable to open '/data/app/~~ff2D9euGhoJKDhbj5hviNA==/com.google.android.trichromelibrary_567263637-iNG4gT-hS3o9x-vcY_JPDw==/TrichromeLibrary.dm': No such file or directory
+12-27 11:11:37.450  5868  5868 W ziparchive: Unable to open '/data/app/~~ff2D9euGhoJKDhbj5hviNA==/com.google.android.trichromelibrary_567263637-iNG4gT-hS3o9x-vcY_JPDw==/TrichromeLibrary.dm': No such file or directory
+12-27 11:11:37.450  5868  5868 W ixisblock.cupea: Entry not found
+12-27 11:11:37.457  5868  5868 D nativeloader: Configuring clns-7 for other apk /data/app/~~ff2D9euGhoJKDhbj5hviNA==/com.google.android.trichromelibrary_567263637-iNG4gT-hS3o9x-vcY_JPDw==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library
+12-27 11:11:37.459  5868  5868 D nativeloader: Configuring clns-8 for other apk /data/app/~~jw412Srspc5cW5iHXE2mQg==/com.google.android.webview-rJg0ijAN7imlY0No5WpluQ==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~jw412Sr
+12-27 11:11:37.520  5868  5868 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-27 11:11:37.536  5868  5868 I cr_LibraryLoader: Successfully loaded native library
+12-27 11:11:37.537  5868  5868 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-27 11:11:37.538  5868  5868 I cr_VariationsUtils: Loaded seed with age 51s
+12-27 11:11:37.559  5868  5868 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10192; state: ENABLED
+12-27 11:11:37.598   525   553 I ActivityManager: Start proc 5899:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.kaixisblock.cupea/org.chromium.content.app.SandboxedProcessService0:0}
+12-27 11:11:37.605  5868  5906 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-27 11:11:37.639  5868  5905 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kaixisblock.cupea/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-27 11:11:37.639  5868  5905 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-27 11:11:37.639  5868  5905 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kaixisblock.cupea/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-27 11:11:37.639  5868  5905 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-27 11:11:37.676  5868  5868 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10192; state: ENABLED
+12-27 11:11:37.677  5868  5868 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10192; state: ENABLED
+12-27 11:11:37.686  5868  5868 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-27 11:11:37.701  5868  5868 D Capacitor: Starting BridgeActivity
+12-27 11:11:37.723  5868  5868 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-27 11:11:37.723  5868  5868 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-27 11:11:37.741  5868  5910 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-27 11:11:37.742  5868  5868 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-27 11:11:37.742  5868  5868 W OpenGLRenderer: Unknown dataspace 0
+12-27 11:11:37.747  5868  5910 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-27 11:11:37.754  5868  5868 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10192; state: ENABLED
+12-27 11:11:37.756   525   539 D CoreBackPreview: Window{c2bbfe9 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@662a5a0, mPriority=0, mIsA
+12-27 11:11:37.762  5868  5885 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-27 11:11:37.793  5868  5885 I Gralloc4: mapper 4.x is not supported
+12-27 11:11:38.010   525   539 I ImeTracker: com.kaixisblock.cupea:b6d9b9de: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 11:11:38.010   525  2674 D CoreBackPreview: Window{dab47bb u0 Splash Screen com.kaixisblock.cupea EXITING}: Setting back callback null
+12-27 11:11:38.010   525  2676 W InputManager-JNI: Input channel object 'dab47bb Splash Screen com.kaixisblock.cupea (client)' was disposed without first being removed with the input manager!
+12-27 11:11:38.011   525   539 I ImeTracker: com.kaixisblock.cupea:b6d9b9de: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 11:11:38.016   525   542 I ActivityTaskManager: Displayed com.kaixisblock.cupea/.MainActivity for user 0: +1s299ms
+12-27 11:11:38.096  1564  1564 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
+12-27 11:11:40.106  5868  5885 D EGL_emulation: app_time_stats: avg=545.08ms min=34.01ms max=1470.98ms count=4
+12-27 11:11:40.109  5868  5868 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-27 11:11:40.152  5868  5961 I OpenGLRenderer: Davey! duration=966ms; Flags=0, FrameTimelineVsyncId=9314, IntendedVsync=93803764515, Vsync=93803764515, InputEventId=0, HandleInputStart=93804015529, AnimationStart=93804016390, PerformTraversalsStart=938041896
+12-27 11:11:41.985   525   552 W ProcessStats: Tracking association SourceState{5f428fa com.kaixisblock.cupea/10192 BTop #11620} whose proc state 2 is better than process ProcessState{89b5881 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} 
+12-27 11:11:42.845  5868  6052 D ProfileInstaller: Skipping profile installation for com.kaixisblock.cupea

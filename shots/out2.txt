@@ -1,0 +1,4 @@
+    topResumedActivity=ActivityRecord{dbcd000 u0 com.kaixisblock.cupea/.MainActivity t8}
+  ResumedActivity: ActivityRecord{dbcd000 u0 com.kaixisblock.cupea/.MainActivity t8}
+  mCurrentFocus=Window{239ba71 u0 com.kaixisblock.cupea/com.kaixisblock.cupea.MainActivity}
+  mWakefulness=Awake
