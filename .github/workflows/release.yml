@@ -88,11 +88,8 @@ jobs:
         name: Signed app
         run: |
           (umask 077 && base64 -d <<<"$KEY" > "$CUPEA_KEY_FILE")
-          ./gradlew --no-daemon assembleRelease -PcupeaVersion="${TAG#cupea-v}"
+          bash .github/scripts/android_release.sh "${TAG#cupea-v}" "$RUNNER_TEMP/cupea.apk"
           rm "$CUPEA_KEY_FILE"
-          "$ANDROID_HOME"/build-tools/36.*/apksigner verify app/build/outputs/apk/release/app-release.apk
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/cupea.apk"
-        working-directory: frontend/android
         env:
           CUPEA_KEY_FILE: ${{ runner.temp }}/key.p12
           CUPEA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}

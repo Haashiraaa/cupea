@@ -126,7 +126,7 @@ jobs:
         run: npm run build
 
   android:
-    # The app builds, so a change to the screens cannot break it unseen. The signed one is made by release.yml.
+    # Builds and signs the app the way a release does, with a throwaway key. The app is not kept.
     name: Android (test build)
     needs: changes
     if: needs.changes.outputs.frontend == 'true'
@@ -155,8 +155,13 @@ jobs:
         run: npm ci && npm run build && npx cap sync android
 
       - name: App
-        run: ./gradlew --no-daemon assembleDebug
-        working-directory: frontend/android
+        run: |
+          keytool -genkeypair -alias cupea -keyalg RSA -keysize 2048 -dname CN=test -storetype PKCS12 \
+            -keystore "$CUPEA_KEY_FILE" -storepass "$CUPEA_KEY_PASSWORD"
+          bash ../.github/scripts/android_release.sh 1.2.3 "$RUNNER_TEMP/cupea.apk"
+        env:
+          CUPEA_KEY_FILE: ${{ runner.temp }}/key.p12
+          CUPEA_KEY_PASSWORD: throwaway
 
   commit-style:
     # Advisory only: it warns, it never fails. The changelog is written from commit messages,
