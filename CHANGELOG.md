@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.6.0...cupea-v0.7.0) (2026-12-27)
+
+
+### Features
+
+* the Android app ([#20](https://github.com/Haashiraaa/cupea/issues/20)) ([1f99b41](https://github.com/Haashiraaa/cupea/commit/1f99b41b047f7ce638b5e1d281b69c8c007c9e8b))
+
 ## [0.6.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.5.0...cupea-v0.6.0) (2026-12-27)
 
 
