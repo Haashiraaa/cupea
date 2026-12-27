@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/Haashiraaa/cupea/compare/cupea-v0.7.0...cupea-v0.7.1) (2026-12-27)
+
+
+### Bug fixes
+
+* **android:** check the signature with one version of the tools ([#22](https://github.com/Haashiraaa/cupea/issues/22)) ([0fa241a](https://github.com/Haashiraaa/cupea/commit/0fa241ae1f67116c207016afe8be21bb7c76e242))
+
 ## [0.7.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.6.0...cupea-v0.7.0) (2026-12-27)
 
 
