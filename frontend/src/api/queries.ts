@@ -2,8 +2,10 @@
 
 import { QueryCache, QueryClient, MutationCache, queryOptions } from "@tanstack/react-query";
 
+import { keepToken } from "@/app/session";
+
 import { api, ApiError } from "./http";
-import type { Channel, Health, Route, Telegram, User } from "./types";
+import type { Channel, Health, Route, SignedIn, Telegram, User } from "./types";
 
 const isStatus = (error: unknown, status: number) => error instanceof ApiError && error.status === status;
 
@@ -42,13 +44,15 @@ export const channelsQuery = queryOptions({
 
 /** Forgets everything of whoever was logged in, and shows the way in again. */
 export function signedOut(): void {
+  void keepToken("");
   client.clear();
   client.setQueryData(meQuery.queryKey, null);
 }
 
-export function signedIn(user: User): void {
+export async function signedIn(answer: SignedIn): Promise<void> {
+  await keepToken(answer.access_token);
   client.clear();
-  client.setQueryData(meQuery.queryKey, user);
+  client.setQueryData(meQuery.queryKey, answer.user);
 }
 
 /** The login can end at any time: it ran out, or the password was changed elsewhere. */

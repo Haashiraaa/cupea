@@ -11,6 +11,9 @@ export type User = {
   created_at: string;
 };
 
+/** The answer to signing up, logging in and changing the password. The token is empty in a browser. */
+export type SignedIn = { access_token: string; user: User };
+
 export type Telegram = { connected: boolean; password_needed: boolean };
 
 export type Channel = { id: number; title: string; private: boolean; protected: boolean; can_post: boolean };

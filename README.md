@@ -10,7 +10,8 @@ Copies new messages from Telegram channels you follow into a channel of your own
 You pick **From** (one or more channels) and **To** (one channel). Cupea reads through your own
 Telegram login, and passes on every new message exactly as it was written. It keeps no messages.
 
-It runs from the terminal, or on a server with accounts and an app in the browser. An Android app comes next.
+It runs from the terminal, or on a server with accounts and an app: in the
+browser, or [on Android](docs/android.md).
 
 **Use it with permission.** Copying a channel for other people needs its owner's agreement. When an
 owner has turned copying off, Telegram marks the channel as protected, and Cupea leaves it alone.
@@ -112,7 +113,7 @@ backend/src/
   api/  main.py   the API: accounts, Telegram, channels, start and stop
   db/             the tables, and every read and write
   config/  exceptions/  security/  plugins.py  schemas.py  logger.py
-frontend/         the app's screens
+frontend/         the app's screens, and the Android app around them
 scripts/          the `cupea` command: one file per script
 alembic/          database changes
 tests/            laid out like the code

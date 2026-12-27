@@ -1,14 +1,19 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { api } from "@/api/http";
-import type { User } from "@/api/types";
+import type { SignedIn, User } from "@/api/types";
+import { keepToken } from "@/app/session";
 import { Button, Field, fieldProblems, Form, Problem, Sheet } from "@/components/ui";
 import { goInstead } from "@/lib/nav";
 
 export function ChangePassword({ user }: { user: User }) {
   const send = useMutation({
-    mutationFn: (values: Record<"current_password" | "new_password", string>) => api("POST", "/auth/password", values),
-    onSuccess: () => goInstead("/account"),
+    mutationFn: (values: Record<"current_password" | "new_password", string>) => api<SignedIn>("POST", "/auth/password", values),
+    // every older login has ended, this one's too
+    onSuccess: async ({ access_token }) => {
+      await keepToken(access_token);
+      goInstead("/account");
+    },
   });
   return (
     <Sheet title="Change password" back="/account">

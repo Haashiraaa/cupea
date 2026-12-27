@@ -3,7 +3,7 @@
 
 import { useSyncExternalStore } from "react";
 
-export type Path = "/" | "/sign-up" | "/log-in" | "/from" | "/to" | "/telegram" | "/account" | "/password" | "/delete";
+export type Path = "/" | "/sign-up" | "/log-in" | "/from" | "/to" | "/telegram" | "/account" | "/password" | "/delete" | "/server";
 
 const read = () => location.hash.slice(1) || "/";
 

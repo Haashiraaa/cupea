@@ -3,10 +3,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { meQuery, telegramQuery } from "@/api/queries";
+import { client, meQuery, telegramQuery } from "@/api/queries";
 import type { User } from "@/api/types";
+import { inApp, session } from "@/app/session";
 import { Bot } from "@/components/Bot";
-import { Button } from "@/components/ui";
+import { Button, TextLink } from "@/components/ui";
 import { Account } from "@/features/accounts/Account";
 import { ChangePassword } from "@/features/accounts/ChangePassword";
 import { DeleteAccount } from "@/features/accounts/DeleteAccount";
@@ -16,16 +17,29 @@ import { Welcome } from "@/features/accounts/Welcome";
 import type { Draft } from "@/features/copying/draft";
 import { Home } from "@/features/copying/Home";
 import { PickFrom, PickTo } from "@/features/copying/Pick";
+import { PickServer } from "@/features/server/PickServer";
 import { Connect } from "@/features/telegram/Connect";
-import { usePath } from "@/lib/nav";
+import { goInstead, usePath } from "@/lib/nav";
 
 export function App() {
-  const me = useQuery(meQuery);
   const path = usePath();
   useEffect(() => {
     scrollTo(0, 0); // newer browsers answer with a promise, which an effect must not return
   }, [path]);
 
+  const [server, setServer] = useState(session.server);
+  if (inApp && (!server || path === "/server")) {
+    return <PickServer done={() => {
+      client.clear();
+      setServer(session.server);
+      goInstead("/");
+    }} />;
+  }
+  return <Screens path={path} />;
+}
+
+function Screens({ path }: { path: string }) {
+  const me = useQuery(meQuery);
   if (me.isPending) return <Waiting />;
   if (me.isError) return <Trouble error={me.error} again={() => void me.refetch()} />;
   if (me.data) return <SignedIn user={me.data} path={path} />;
@@ -61,6 +75,7 @@ function Trouble({ error, again }: { error: Error; again: () => void }) {
       <Bot className="h-40" />
       <p role="alert" className="text-lg">{error.message}</p>
       <Button onClick={again}>Try again</Button>
+      {inApp && <TextLink to="/server">Use another server</TextLink>}
     </main>
   );
 }

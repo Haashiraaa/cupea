@@ -117,7 +117,8 @@ raise it and restart `cupea-api`. It is a number, not a guest list: while there 
 the address can take a place. So raise it when somebody is about to sign up. Accounts that exist always keep
 working, also when you lower it.
 
-On a phone, add it to the Home Screen: it then opens like an app. `https://cupea.example.com/api/docs`
+On Android, install [the app](android.md). On an iPhone, add the page to the Home Screen: it then opens like
+an app. `https://cupea.example.com/api/docs`
 lets you try every request by hand.
 
 **Already copying from the terminal?** What `cupea setup channels` picked belongs to no account and keeps

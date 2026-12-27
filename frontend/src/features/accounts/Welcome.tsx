@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { healthQuery } from "@/api/queries";
+import { inApp, session } from "@/app/session";
 import { Bot } from "@/components/Bot";
 import name from "@/components/name.svg";
-import { LinkButton } from "@/components/ui";
+import { LinkButton, TextLink } from "@/components/ui";
 
 export function Welcome() {
   const open = useQuery(healthQuery).data?.sign_up_open;
@@ -18,6 +19,11 @@ export function Welcome() {
           <p className="mb-6 text-xl leading-8 text-mist">New messages from the channels you follow, copied into your own.</p>
           {open && <LinkButton to="/sign-up">Create account</LinkButton>}
           <LinkButton to="/log-in" look={open ? "outline" : "solid"}>Log in</LinkButton>
+          {inApp && (
+            <p className="text-center text-[15px] text-mist">
+              {session.server.replace("https://", "")} · <TextLink to="/server">Change</TextLink>
+            </p>
+          )}
         </div>
       </div>
     </main>

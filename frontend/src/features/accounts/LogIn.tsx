@@ -2,16 +2,16 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { api } from "@/api/http";
 import { healthQuery, signedIn } from "@/api/queries";
-import type { User } from "@/api/types";
+import type { SignedIn } from "@/api/types";
 import { Button, Field, Form, Problem, Sheet, TextLink } from "@/components/ui";
 import { goInstead } from "@/lib/nav";
 
 export function LogIn() {
   const open = useQuery(healthQuery).data?.sign_up_open;
   const send = useMutation({
-    mutationFn: (values: Record<"login" | "password", string>) => api<{ user: User }>("POST", "/auth/login", values),
-    onSuccess: ({ user }) => {
-      signedIn(user);
+    mutationFn: (values: Record<"login" | "password", string>) => api<SignedIn>("POST", "/auth/login", values),
+    onSuccess: async (answer) => {
+      await signedIn(answer);
       goInstead("/");
     },
   });
