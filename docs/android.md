@@ -1,14 +1,15 @@
 # The Android app
 
-The same screens as in the browser, in an app. It holds no server address: whoever installs it types the
-address of their own Cupea server first. Copying goes on at the server, so the phone may be off.
+The same screens as in the browser, in an app. The first screen says which Cupea server it uses, and
+**Change** there picks another one. An app that was made without a server asks for it first. Copying goes on at the server, so the phone may be off.
 
 ## Install it
 
 1. On the phone, open the [newest release](https://github.com/haashiraaa/cupea/releases/latest) and download
    `cupea.apk`.
 2. Open the file. Android asks once whether your browser may install apps: allow it.
-3. Type your server's address, such as `cupea.example.com`, and log in or create an account.
+3. Check the server's address at the bottom, or type yours, such as `cupea.example.com`. Then log in or create
+   an account.
 
 Update by installing a newer `cupea.apk` over it. You stay logged in. Android 7 or newer.
 
@@ -27,6 +28,15 @@ an update of yours.
 
 From then on every release has a `cupea.apk`. A release made without the secrets has none, and says so in its
 workflow run.
+
+## Put your server's address in it
+
+On GitHub: the repository, Settings, Secrets and variables, Actions, the tab **Variables**, New repository
+variable. Name `CUPEA_SERVER`, value such as `cupea.example.com`. From the next release on, the app opens with
+that server. Somebody who already picked a server keeps theirs.
+
+Anybody who downloads the app then sees the address. `SIGNUP_LIMIT` ([server.md](server.md)) decides whether
+they can make an account.
 
 ## How it is made
 
