@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.9.0...cupea-v0.10.0) (2026-12-27)
+
+
+### Features
+
+* screens that move, and a bot that reacts ([#28](https://github.com/Haashiraaa/cupea/issues/28)) ([8477351](https://github.com/Haashiraaa/cupea/commit/8477351eb634a3dd8d09f261b6c25b86c7fa3399))
+
 ## [0.9.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.8.0...cupea-v0.9.0) (2026-12-27)
 
 
