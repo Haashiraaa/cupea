@@ -125,6 +125,39 @@ jobs:
       - name: Types and build
         run: npm run build
 
+  android:
+    # The app builds, so a change to the screens cannot break it unseen. The signed one is made by release.yml.
+    name: Android (test build)
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Screens
+        run: npm ci && npm run build && npx cap sync android
+
+      - name: App
+        run: ./gradlew --no-daemon assembleDebug
+        working-directory: frontend/android
+
   commit-style:
     # Advisory only: it warns, it never fails. The changelog is written from commit messages,
     # and a message that is not in the usual `type: summary` form is silently left out of it.
@@ -140,7 +173,7 @@ jobs:
 
   ci-ok:
     name: ci-ok
-    needs: [changes, backend, frontend]
+    needs: [changes, backend, frontend, android]
     if: "${{ always() && !startsWith(github.event.head_commit.message, 'chore(main): release') }}"
     runs-on: ubuntu-24.04
     steps:
@@ -150,6 +183,8 @@ jobs:
           echo "changes:  ${{ needs.changes.result }} (backend=${{ needs.changes.outputs.backend }})"
           echo "backend:  ${{ needs.backend.result }}"
           echo "frontend: ${{ needs.frontend.result }} (frontend=${{ needs.changes.outputs.frontend }})"
+          echo "android:  ${{ needs.android.result }}"
           test "${{ needs.changes.result }}" = "success"
           if [ "${{ needs.changes.outputs.backend }}" = "true" ]; then test "${{ needs.backend.result }}" = "success"; else test "${{ needs.backend.result }}" = "skipped"; fi
           if [ "${{ needs.changes.outputs.frontend }}" = "true" ]; then test "${{ needs.frontend.result }}" = "success"; else test "${{ needs.frontend.result }}" = "skipped"; fi
+          if [ "${{ needs.changes.outputs.frontend }}" = "true" ]; then test "${{ needs.android.result }}" = "success"; else test "${{ needs.android.result }}" = "skipped"; fi

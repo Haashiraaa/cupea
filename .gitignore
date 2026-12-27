@@ -3,6 +3,9 @@
 *.env
 !.env.example
 *.session
+*.p12
+*.keystore
+*.jks
 
 # Local databases and logs
 data/
