@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.8.0...cupea-v0.9.0) (2026-12-27)
+
+
+### Features
+
+* install and update the app without GitHub ([#26](https://github.com/Haashiraaa/cupea/issues/26)) ([74a4383](https://github.com/Haashiraaa/cupea/commit/74a438365c54bf924e20aefe2aea6b1fc18568a1))
+
 ## [0.8.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.7.1...cupea-v0.8.0) (2026-12-27)
 
 
