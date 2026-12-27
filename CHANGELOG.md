@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/Haashiraaa/cupea/compare/cupea-v0.7.1...cupea-v0.8.0) (2026-12-27)
+
+
+### Features
+
+* let an app come with its server's address filled in ([#24](https://github.com/Haashiraaa/cupea/issues/24)) ([79dcba4](https://github.com/Haashiraaa/cupea/commit/79dcba45ddaac9c794e284a0233db2c092a07589))
+
 ## [0.7.1](https://github.com/Haashiraaa/cupea/compare/cupea-v0.7.0...cupea-v0.7.1) (2026-12-27)
 
 
