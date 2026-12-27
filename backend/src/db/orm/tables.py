@@ -96,6 +96,7 @@ class RouteRow(Base):
     note: Mapped[str | None] = mapped_column(Text)  # why it is not copying
     checked_at: Mapped[datetime | None] = mapped_column(UtcDateTime)  # when the worker last looked after it
     last_copied_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    copied: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0")  # messages, since the start
     source: Mapped[str] = mapped_column(String(50))
     destination: Mapped[str] = mapped_column(String(50))
     chat_id: Mapped[int] = mapped_column(BigInteger)

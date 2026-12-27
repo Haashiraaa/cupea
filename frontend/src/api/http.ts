@@ -19,18 +19,30 @@ type Method = "GET" | "POST" | "PUT" | "DELETE";
 type Problem = { detail?: unknown; fields?: { field: string; message: string }[] };
 
 export async function api<T = void>(method: Method, path: string, body?: unknown): Promise<T> {
+  const answer = await ask(method, path, { body });
+  return (answer.status === 204 ? undefined : await answer.json()) as T;
+}
+
+/** An answer that stays open: what the server has to say, as it says it. */
+export async function open(path: string, signal: AbortSignal): Promise<ReadableStream<Uint8Array>> {
+  const { body } = await ask("GET", path, { signal });
+  if (!body) throw new ApiError(0, "This browser cannot keep an answer open.");
+  return body;
+}
+
+async function ask(method: Method, path: string, { body, signal }: { body?: unknown; signal?: AbortSignal }): Promise<Response> {
   const headers: Record<string, string> = {};
   if (!inApp) headers["X-Cupea-Client"] = "web";
   if (session.token) headers.Authorization = `Bearer ${session.token}`;
   if (body !== undefined) headers["Content-Type"] = "application/json";
   let answer: Response;
   try {
-    answer = await fetch(`${session.server}/api${path}`, { method, credentials: inApp ? "omit" : "same-origin", headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    answer = await fetch(`${session.server}/api${path}`, { method, credentials: inApp ? "omit" : "same-origin", headers, signal, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, "Cannot reach the server. Check your connection.");
   }
   if (!answer.ok) throw await problem(answer);
-  return (answer.status === 204 ? undefined : await answer.json()) as T;
+  return answer;
 }
 
 async function problem(answer: Response): Promise<ApiError> {

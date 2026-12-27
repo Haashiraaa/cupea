@@ -42,6 +42,10 @@ app  --->  API (cupea jobs api)  --->  database  <---  worker (cupea jobs copy) 
   and starts, stops or restarts one task per route (`workers/supervisor.py`).
 - The worker writes back how it is going: `copying`, `retrying` or `failed`, with the reason. It also
   writes that it is alive every 30 seconds. When that stops for 90 seconds the API says `offline`.
+- The app does not ask again and again how it goes: `GET /api/route/live` stays open and sends the route each
+  time it changes (server-sent events). SQLite cannot call the API, so the API reads its change number
+  (`PRAGMA data_version`) four times a second while somebody is looking (`db/watch.py`). When the line breaks the
+  app opens it again, and asks every 5 seconds until it works.
 - A route that breaks is tried again after 5 seconds, then 10, up to 5 minutes. One that needs its
   owner (login ended, channel locked) is switched off, and says why.
 - What is set up from the terminal belongs to no account (`user_id` is empty) and runs next to the rest.
@@ -54,6 +58,7 @@ app  --->  API (cupea jobs api)  --->  database  <---  worker (cupea jobs copy) 
 | `GET /api/telegram`, `DELETE /api/telegram` | is it connected; disconnect |
 | `GET /api/channels` | your channels, read from Telegram each time |
 | `GET /api/route`, `PUT /api/route`, `POST /api/route/start`, `POST /api/route/stop` | From and To, and copying |
+| `GET /api/route/live` | the same as `GET /api/route`, sent again at every change |
 
 The API also gives out the app's screens (`api/web.py`), from `frontend/dist`. Every release has them ready
 made, and `cupea setup web` puts them there.

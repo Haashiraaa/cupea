@@ -15,6 +15,8 @@ import uvicorn
 from backend.src.config import get_settings
 from backend.src.db.session import create_session
 
+GOODBYE_S = 3  # the live answers never end by themselves, so stopping would wait for them forever
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -25,7 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     settings.require_jwt_secret()
     settings.require_encryption_key()
     create_session().close()
-    uvicorn.run("backend.src.main:app", host=settings.api_host, port=settings.api_port, reload=args.reload)
+    uvicorn.run("backend.src.main:app", host=settings.api_host, port=settings.api_port, reload=args.reload,
+                timeout_graceful_shutdown=GOODBYE_S)
     return 0
 
 

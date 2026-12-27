@@ -29,4 +29,5 @@ export type Route = {
   state: RouteState;
   note: string | null;
   last_copied_at: string | null;
+  copied: number;
 };
