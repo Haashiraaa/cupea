@@ -9,7 +9,7 @@
 #             the pull request (or, before one is open, the head commit) is titled `docs: ...` /
 #             `docs(scope): ...`. A docs change never needs the tests.
 #   frontend  runs when the push changes frontend/.
-#   always    runs on "Run workflow" by hand, when CI itself changes (ci.yml or this script),
+#   always    runs on "Run workflow" by hand, when CI itself changes (ci.yml or a script it uses),
 #             and whenever the changed files cannot be worked out, so a doubt never skips a check.
 #
 # What counts as "the push": on main, the commits since the previous push (before..sha); on any
@@ -39,7 +39,7 @@ FILES=$(git diff --name-only "$BASE" "$SHA" 2>/dev/null) || all "Could not list 
 echo "Changed since ${BASE:0:7}:"
 while IFS= read -r f; do echo "  ${f:-(nothing)}"; done <<<"$FILES"
 
-if grep -qE '^(\.github/workflows/ci\.yml|\.github/scripts/ci_changes\.sh)$' <<<"$FILES"; then
+if grep -qE '^(\.github/workflows/ci\.yml|\.github/scripts/(ci_changes|android_release)\.sh)$' <<<"$FILES"; then
   all "CI itself changed: running everything."
 fi
 
