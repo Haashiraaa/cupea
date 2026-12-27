@@ -79,5 +79,25 @@ class LoginFailed(CupeaError):
     """Telegram refused the login details."""
 
 
+class WrongAnswer(LoginFailed):
+    """The code or the two-step password is wrong, and may be entered again."""
+
+
 class ChannelError(CupeaError, ValueError):
     """A channel cannot be used as From or To."""
+
+
+# --------------------------------------------------------------------------------------
+# API
+# --------------------------------------------------------------------------------------
+class RequestRateLimited(CupeaError):
+    """A caller made too many attempts (the API answers 429 with Retry-After)."""
+
+    def __init__(self, retry_after: int) -> None:
+        self.retry_after = retry_after
+        super().__init__(f"Too many attempts. Try again in {wait_text(retry_after)}.")
+
+
+def wait_text(seconds: int) -> str:
+    count, unit = (seconds, "second") if seconds < 60 else ((seconds + 59) // 60, "minute")
+    return f"{count} {unit}{'s' if count != 1 else ''}"

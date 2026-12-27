@@ -16,7 +16,8 @@ def test_every_group_and_script_has_a_line_of_help() -> None:
 
 
 def test_scripts_are_found_and_helpers_are_not() -> None:
-    assert set(cli.scripts_in("setup")) == {"channels", "database", "encryption-key", "telegram"}
+    assert set(cli.scripts_in("setup")) == {
+        "channels", "database", "encryption-key", "jwt-secret", "telegram"}
 
 
 def test_a_typo_gets_a_hint(capsys: pytest.CaptureFixture[str]) -> None:

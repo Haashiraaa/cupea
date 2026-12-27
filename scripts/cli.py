@@ -21,11 +21,11 @@ import runpy
 import sys
 from pathlib import Path
 
-from backend.src.exceptions.errors import CupeaError
+from backend.src.exceptions.errors import CupeaError, NotSignedIn
 
 SCRIPTS = Path(__file__).resolve().parent
 # the order `cupea` lists them in: roughly the order a server meets them
-GROUPS = ("setup", "check", "jobs")
+GROUPS = ("setup", "check", "jobs", "admin")
 
 
 def summary(path: Path) -> str:
@@ -93,6 +93,9 @@ def run_script(module: str) -> int:
         if code is None or isinstance(code, int):
             return code or 0
         print(code, file=sys.stderr)
+        return 1
+    except NotSignedIn as exc:  # the same message is shown in the app, so the command is added here
+        print(f"cupea: {exc}\nConnect it with\n  cupea setup telegram", file=sys.stderr)
         return 1
     except CupeaError as exc:  # says what to do itself, so no traceback
         print(f"cupea: {exc}", file=sys.stderr)

@@ -4,21 +4,24 @@ from __future__ import annotations
 
 import asyncio
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 from sqlalchemy.orm import Session
 
 from backend.src.db import queries
-from backend.src.exceptions.errors import NoRoute, NotSignedIn, SourceError
+from backend.src.exceptions.errors import DatabaseNotReady
+from backend.src.schemas import RouteState
 from backend.src.security.crypto import get_crypto
-from backend.src.workers import copier
+from backend.src.workers import copier, supervisor
 from tests.fakes import LOGIN, OTHER, OWN, PREMIUM, FakeClient, event, info
 
 
 @pytest.fixture
-def ready(db: Session, fake: FakeClient) -> FakeClient:
-    queries.save_login(db, LOGIN, get_crypto())
-    queries.save_route(db, [info(PREMIUM), info(OTHER)], info(OWN), "telegram")
+def ready(db: Session, fake: FakeClient, monkeypatch: pytest.MonkeyPatch) -> FakeClient:
+    monkeypatch.setattr(supervisor, "LOOK_EVERY_S", 0.02)
+    queries.save_login(db, None, LOGIN, get_crypto())
+    queries.switch(queries.save_route(db, None, [info(PREMIUM), info(OTHER)], info(OWN), "telegram"), on=True)
     db.commit()
     fake.events = [event(1, text="LONG BTC"), event(1, OTHER, text="SHORT ETH"), event(1, text="LONG BTC")]
     for one in fake.events:
@@ -27,34 +30,58 @@ def ready(db: Session, fake: FakeClient) -> FakeClient:
 
 
 def run(dry_run: bool = False) -> None:
-    with pytest.raises(SourceError, match="closed the connection"):
-        asyncio.run(copier.run(dry_run))
+    """One round of the process. The fake connection closes once its messages are read."""
+    async def go() -> None:
+        work = asyncio.create_task(copier.run(dry_run))
+        await asyncio.sleep(0.2)
+        work.cancel()
+        await asyncio.gather(work, return_exceptions=True)
+
+    asyncio.run(go())
 
 
 def test_messages_arrive_once_even_after_a_restart(ready: FakeClient) -> None:
     run()
     run()
     assert [r.message for r in ready.requests] == ["LONG BTC", "SHORT ETH"]
-    assert ready.connects == 2 and not ready.connected  # one connection per run, shared
+    assert ready.listening == [True, True] and not ready.connected  # one connection per run, shared
 
 
 def test_a_dry_run_prints_sends_nothing_and_leaves_no_trace(
-    ready: FakeClient, capsys: pytest.CaptureFixture[str]
+    ready: FakeClient, db: Session, capsys: pytest.CaptureFixture[str]
 ) -> None:
     run(dry_run=True)
     assert capsys.readouterr().out.count("LONG BTC") == 1
     assert not ready.requests
+    route = queries.stored_route(db, None)
+    assert route is not None and route.last_copied_at is None and route.state == RouteState.STARTING
     run()
     assert len(ready.requests) == 2
 
 
-def test_what_is_missing_is_said(db: Session) -> None:
-    with pytest.raises(NotSignedIn, match="cupea setup telegram"):
-        copier.load_route()
-    queries.save_login(db, LOGIN, get_crypto())
-    db.commit()
-    with pytest.raises(NoRoute, match="cupea setup channels"):
-        copier.load_route()
+def test_the_state_is_written_for_the_person(ready: FakeClient, db: Session) -> None:
+    run()
+    route = queries.stored_route(db, None)
+    assert route is not None and route.last_copied_at is not None and route.checked_at is not None
+    assert (route.state, route.note, route.enabled) == ("retrying", "Telegram closed the connection", True)
+
+
+def test_a_login_that_ended_switches_the_route_off_until_the_next_login(ready: FakeClient, db: Session) -> None:
+    ready.authorized = False
+    run()
+    route = queries.stored_route(db, None)
+    assert route is not None and not route.enabled and route.state == RouteState.FAILED
+    assert "Connect Telegram again" in (route.note or "")
+    queries.save_login(db, None, LOGIN, get_crypto())
+    assert route.enabled and route.note is None
+
+
+def test_an_old_database_says_the_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, database: Path) -> None:
+    database.write_bytes(b"")
+    for extra in database.parent.glob("cupea_test-*"):
+        extra.unlink()
+    with pytest.raises(DatabaseNotReady, match="cupea setup database"):
+        copier.switch_on_the_terminals_route()
 
 
 def test_being_told_to_stop_is_not_an_error() -> None:

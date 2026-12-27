@@ -69,5 +69,5 @@ def test_a_login_ended_elsewhere_says_to_log_in_again(fake: FakeClient, error: E
         await reader.open()
         await reader.listen(lambda m: asyncio.sleep(0))
 
-    with pytest.raises(NotSignedIn, match="cupea setup telegram"):
+    with pytest.raises(NotSignedIn, match="Connect Telegram again"):
         asyncio.run(go())

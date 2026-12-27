@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 os.environ["DATABASE_URL"] = "sqlite:////nowhere/cupea_test"
 os.environ["ENCRYPTION_KEY"] = Fernet.generate_key().decode()  # never the real one
+os.environ["JWT_SECRET"] = "x" * 32
 os.environ["ERROR_LOG_DIR"] = tempfile.mkdtemp(prefix="cupea-test-logs-")
 
 

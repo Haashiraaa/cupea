@@ -9,19 +9,15 @@ from backend.src.db.session import create_session
 from backend.src.exceptions.errors import NotSignedIn
 from backend.src.schemas import ChannelInfo
 from backend.src.security.crypto import get_crypto
-from backend.src.telegram.client import borrow, give_back
+from backend.src.telegram.client import list_channels
 
 
 async def my_channels() -> list[ChannelInfo]:
     with create_session() as session:
-        login = queries.stored_login(session, get_crypto())
+        login = queries.stored_login(session, None, get_crypto())
     if login is None:
-        raise NotSignedIn("You are not logged in to Telegram. Log in with\n  cupea setup telegram")
-    connection = await borrow(login)
-    try:
-        return list(connection.channels.values())
-    finally:
-        await give_back(connection)
+        raise NotSignedIn("Telegram is not connected yet")
+    return await list_channels(login)
 
 
 def notes(channel: ChannelInfo) -> str:

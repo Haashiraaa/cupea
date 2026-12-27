@@ -14,15 +14,18 @@ from backend.src.exceptions.errors import NotSignedIn, SourceError
 from backend.src.schemas import ChannelInfo, TelegramLogin
 from backend.src.telegram.channels import read_channels
 
-SIGN_IN_AGAIN = "Telegram no longer accepts this login. Log in again with\n  cupea setup telegram"
+SIGN_IN_AGAIN = "Telegram no longer accepts this login. Connect Telegram again"
 
 
-def make_client(login: TelegramLogin) -> TelegramClient:
+def make_client(login: TelegramLogin, updates: bool = True) -> TelegramClient:
+    """`updates` is for the connection that listens for new messages, and for no other: Telegram
+    sends them to one connection of a login, so a second one could take them away from the first."""
     return TelegramClient(
         StringSession(login.session.get_secret_value()),
         login.api_id,
         login.api_hash.get_secret_value(),
         device_model="Cupea",
+        receive_updates=updates,
         sequential_updates=True,  # one message at a time, in the order they were posted
         raise_last_call_error=True,  # Telegram's own error, not "failed 5 times"
     )
@@ -69,7 +72,7 @@ async def borrow(login: TelegramLogin) -> Connection:
     """The connection for this login, made if there is none. Give it back when done."""
     name = login.session.get_secret_value()
     if not name:
-        raise NotSignedIn("You are not logged in to Telegram. Log in with\n  cupea setup telegram")
+        raise NotSignedIn("Telegram is not connected yet")
     connection = _open.get(name)
     if connection is None:
         connection = Connection(make_client(login))
@@ -86,3 +89,11 @@ async def give_back(connection: Connection) -> None:
     for name in [name for name, known in _open.items() if known is connection]:
         del _open[name]
     await connection.stop()
+
+
+async def list_channels(login: TelegramLogin) -> list[ChannelInfo]:
+    """Reads the channels over a connection of its own, which leaves a running copy alone."""
+    connection = Connection(make_client(login, updates=False))
+    await connection.start()
+    await connection.stop()
+    return list(connection.channels.values())

@@ -14,6 +14,6 @@ from tests.fakes import FakeClient
 def fake(monkeypatch: pytest.MonkeyPatch) -> Iterator[FakeClient]:
     """Every connection the app opens is this one."""
     client = FakeClient()
-    monkeypatch.setattr(telegram, "make_client", lambda login: client)
+    monkeypatch.setattr(telegram, "make_client", lambda login, updates=True: client.opened(updates))
     yield client
     telegram._open.clear()

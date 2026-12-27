@@ -26,8 +26,37 @@ The claim comes before the send, so a crash loses a message and never repeats on
   lost, Telegram refuses the next try, and Cupea counts it as delivered.
 - Protected channels are refused when you pick them, when Cupea starts, and again on every message,
   because an owner can turn protection on at any time.
-- When Telegram ends the login, or the connection cannot be made again, `cupea jobs copy` ends with
-  an error.
+- Telegram sends new messages to one connection of a login. Only the worker's connection asks for them;
+  every other one (the channel list, logging in and out) says it does not want them (`make_client`).
+
+## The API and the worker
+
+They are two processes that never talk to each other, only to the database.
+
+```
+app  --->  API (cupea jobs api)  --->  database  <---  worker (cupea jobs copy)  --->  Telegram
+```
+
+- The API writes what a person wants: this From, this To, on or off. The worker looks every 2 seconds
+  and starts, stops or restarts one task per route (`workers/supervisor.py`).
+- The worker writes back how it is going: `copying`, `retrying` or `failed`, with the reason. It also
+  writes that it is alive every 30 seconds. When that stops for 90 seconds the API says `offline`.
+- A route that breaks is tried again after 5 seconds, then 10, up to 5 minutes. One that needs its
+  owner (login ended, channel locked) is switched off, and says why.
+- What is set up from the terminal belongs to no account (`user_id` is empty) and runs next to the rest.
+
+| Request | What it does |
+|---|---|
+| `GET /api/health` | is it running, and may a new account be made |
+| `POST /api/auth/register`, `login`, `logout`, `password`, `delete`; `GET /api/auth/me` | accounts |
+| `POST /api/telegram/code`, then `login`, then `password` if it says `password_needed` | connects Telegram |
+| `GET /api/telegram`, `DELETE /api/telegram` | is it connected; disconnect |
+| `GET /api/channels` | your channels, read from Telegram each time |
+| `GET /api/route`, `PUT /api/route`, `POST /api/route/start`, `POST /api/route/stop` | From and To, and copying |
+
+The Android app gets a token in the answer to a login and sends it as `Authorization: Bearer`. A browser
+sends `X-Cupea-Client: web` and gets an HttpOnly cookie in its place. A 401 always means "log in to
+Cupea again"; trouble with Telegram is a 409 or a 502.
 
 ## Add a plug-in
 
@@ -58,14 +87,15 @@ A new destination is one file. This one appends to a text file:
 A source is the same, with `listen()` in place of `send()`. What each must do is written in
 `sources/base.py` and `destinations/base.py`.
 
-**Known gap:** `cupea setup channels` picks Telegram for both sides, and the worker builds
+**Known gap:** `cupea setup channels` and the API pick Telegram for both sides, and the worker builds
 Telegram's settings (`workers/copier.py`). A second real source or destination also needs a way to
 pick it there and to store its settings.
 
 ## The database
 
-SQLite, one file. `telegram_logins` (hash and session encrypted), `routes` (the To channel and the
-plug-in names) and `route_sources` (each From channel, with the last message id seen).
+SQLite, one file. `users`, `telegram_logins` (hash and session encrypted), `pending_logins` (a login that
+waits for its code, encrypted), `rate_limit_events`, `routes` (the To channel, the plug-in names, on or off,
+and how it is going) and `route_sources` (each From channel, with the last message id seen).
 
 After changing `db/orm/tables.py`: `alembic revision --autogenerate -m "what changed"`, read the new
 file, then `cupea setup database`.

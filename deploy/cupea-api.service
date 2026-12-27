@@ -1,0 +1,18 @@
+# The API the screens talk to. See docs/server.md.
+[Unit]
+Description=Cupea API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cupea
+WorkingDirectory=/home/cupea/cupea
+ExecStart=/home/cupea/cupea/.venv/bin/cupea jobs api
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

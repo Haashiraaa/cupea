@@ -8,6 +8,11 @@ from types import SimpleNamespace
 from typing import Any
 
 from pydantic import SecretStr
+from telethon.errors import (
+    PasswordHashInvalidError,
+    PhoneCodeInvalidError,
+    SessionPasswordNeededError,
+)
 
 from backend.src.schemas import ChannelInfo, Message, TelegramLogin
 
@@ -50,12 +55,17 @@ class FakeClient:
         self.authorized = True
         self.connected = False
         self.connects = 0
+        self.listening: list[bool] = []  # for each client made: may it take new messages?
         self.flood_sleep_threshold = 60
         self.requests: list[Any] = []
         self.errors: list[Exception] = []  # raised by the next requests, first one first
         self.events: list[SimpleNamespace] = []  # arrive once somebody listens
         self.end: Exception | None = None  # how listening ends
         self.handlers: list[Callable[[Any], Awaitable[None]]] = []
+
+    def opened(self, updates: bool) -> FakeClient:
+        self.listening.append(updates)
+        return self
 
     async def connect(self) -> None:
         self.connected = True
@@ -91,3 +101,31 @@ class FakeClient:
                 await handler(one)
         if self.end:
             raise self.end
+
+
+class LoginClient(FakeClient):
+    """A Telegram that can be logged in to."""
+
+    session = SimpleNamespace(save=lambda: "new-session")
+    code = "12345"
+    password: str | None = None
+    logged_out = False
+    refuse: Exception | None = None
+
+    async def send_code_request(self, phone: str) -> SimpleNamespace:
+        if self.refuse:
+            raise self.refuse
+        return SimpleNamespace(phone_code_hash="code-hash")
+
+    async def sign_in(self, phone: str | None = None, code: str | None = None, *, password: str | None = None,
+                      phone_code_hash: str | None = None) -> None:
+        if password is not None:
+            if password != self.password:
+                raise PasswordHashInvalidError(None)
+        elif (code, phone_code_hash) != (self.code, "code-hash"):
+            raise PhoneCodeInvalidError(None)
+        elif self.password:
+            raise SessionPasswordNeededError(None)
+
+    async def log_out(self) -> None:
+        self.logged_out = True

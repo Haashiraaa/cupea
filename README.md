@@ -10,7 +10,7 @@ Copies new messages from Telegram channels you follow into a channel of your own
 You pick **From** (one or more channels) and **To** (one channel). Cupea reads through your own
 Telegram login, and passes on every new message exactly as it was written. It keeps no messages.
 
-This is the first version: it runs from the terminal. Accounts, screens and an Android app come next.
+It runs from the terminal, or on a server with an API and accounts. Screens and an Android app come next.
 
 **Use it with permission.** Copying a channel for other people needs its owner's agreement. When an
 owner has turned copying off, Telegram marks the channel as protected, and Cupea leaves it alone.
@@ -41,6 +41,18 @@ cupea jobs copy --dry-run      # prints what would be copied, and sends nothing
 cupea jobs copy                # copies, until you press Ctrl+C
 ```
 
+### With accounts, for the app
+
+```bash
+cupea setup jwt-secret         # writes JWT_SECRET into .env
+cupea jobs api                 # the API; try it at http://127.0.0.1:8000/api/docs
+cupea jobs copy                # in a second terminal: copies for every account
+```
+
+Everybody connects their own Telegram and picks their own From and To. The first account can be made
+freely; more only while `SIGN_UP_OPEN=true`. Accounts are for people of 18 and over. To run it all on
+a server, see [docs/server.md](docs/server.md).
+
 Run the commands from the project folder, because that is where `.env` and `data/` are. Copying
 works only while `cupea jobs copy` is running.
 
@@ -50,6 +62,7 @@ works only while `cupea jobs copy` is running.
 | `cupea check channels` | your channels, their ids, which are locked and where you can post |
 | `cupea setup channels --from ID --from ID --to ID` | picks without asking |
 | `cupea setup telegram --remove` | logs out at Telegram and deletes the login here |
+| `cupea admin password NAME` | gives an account a new password |
 | `cupea setup encryption-key --rotate` | puts a new key first and keeps the old one for reading |
 
 Settings are explained in [.env.example](.env.example).
@@ -62,6 +75,7 @@ Settings are explained in [.env.example](.env.example).
   message is lost, not repeated.
 - **Nothing kept.** Only the id of the last message seen in each channel is stored. What messages say
   is not stored or logged.
+- **Passwords cannot be read**, by anybody. Only an argon2 hash is stored.
 - **Your login is encrypted** in the database, and decrypted only when Cupea connects. Whoever has
   both `.env` and `data/` has your Telegram account, so keep them private.
 
@@ -71,9 +85,11 @@ Settings are explained in [.env.example](.env.example).
   with no text.
 - Edits and deletions in From are not repeated in To.
 - Messages posted while Cupea is off, or cut off for longer than the age limit, are not copied.
-- One login and one route.
-- It does not start again by itself after it ends with an error. Run it under something that
-  restarts it, such as systemd.
+- One Telegram login and one route for each account, and one for the terminal.
+- It sends no emails, so an address is not checked, and a forgotten password needs whoever runs the
+  server (`cupea admin password`).
+- Whoever runs the server has the key, so they could read the Telegram logins on it. Only use a server
+  of somebody you trust.
 - The tests use a stand-in for Telegram. Copying between real channels has not been tried yet.
 
 ## How it is built
@@ -89,12 +105,14 @@ backend/src/
   destinations/   plug-ins that send:  telegram, console
   telegram/       what both Telegram plug-ins share: connection, login, channel list
   workers/        the long-running process behind `cupea jobs copy`
+  api/  main.py   the API: accounts, Telegram, channels, start and stop
   db/             the tables, and every read and write
   config/  exceptions/  security/  plugins.py  schemas.py  logger.py
 scripts/          the `cupea` command: one file per script
 alembic/          database changes
 tests/            laid out like the code
 docs/
+deploy/           what a server needs: systemd and Caddy files
 ```
 
 ## Work on it

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
@@ -63,6 +64,32 @@ class Route:
     destination: PluginChoice
 
 
+class RouteState(StrEnum):
+    """How a route is doing, as the worker last wrote it (OFFLINE is worked out: see api/schemas.py)."""
+
+    STOPPED = "stopped"
+    STARTING = "starting"
+    COPYING = "copying"
+    RETRYING = "retrying"  # it stopped by itself and will be tried again
+    FAILED = "failed"  # it stays off until the person does something
+    OFFLINE = "offline"  # it is on, but no worker is running
+
+
+@dataclass(frozen=True)
+class Job:
+    """A route that should be running, with its login still encrypted. Two jobs are equal only when
+    nothing about them changed, which is how the worker knows what to restart."""
+
+    route_id: int
+    source: str
+    destination: str
+    chats: tuple[int, ...]
+    chat: int
+    api_id: int
+    api_hash_encrypted: str
+    session_encrypted: str
+
+
 # --------------------------------------------------------------------------------------
 # Plug-in settings
 # --------------------------------------------------------------------------------------
@@ -88,3 +115,36 @@ class TelegramSourceSettings(TelegramLogin):
 
 class TelegramDestinationSettings(TelegramLogin):
     chat: int
+
+
+class PendingLogin(TelegramLogin):
+    """A login waiting for its code, or for the two-step password."""
+
+    phone: SecretStr
+    code_hash: SecretStr
+    password_needed: bool = False
+
+    def reveal(self) -> str:
+        """Everything as JSON with the secrets readable. Only for encrypting right away."""
+        values = {name: getattr(self, name) for name in type(self).model_fields}
+        return json.dumps({k: v.get_secret_value() if isinstance(v, SecretStr) else v for k, v in values.items()})
+
+
+# --------------------------------------------------------------------------------------
+# Accounts
+# --------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class AccessClaims:
+    """What a login token says."""
+
+    user_id: int
+    issued_at: int  # seconds since the epoch
+
+
+@dataclass(frozen=True)
+class Rule:
+    """At most `limit` events in `bucket` within `window` seconds."""
+
+    bucket: str
+    limit: int
+    window: int
