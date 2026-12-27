@@ -6,7 +6,7 @@ import { useState } from "react";
 import { api } from "@/api/http";
 import { telegramQuery } from "@/api/queries";
 import type { Telegram } from "@/api/types";
-import { Button, Field, fieldProblems, Form, Problem, Sheet } from "@/components/ui";
+import { BotSheet, Button, Field, fieldProblems, Form, Problem, Sheet } from "@/components/ui";
 import { goInstead } from "@/lib/nav";
 
 type Step = "details" | "code" | "password";
@@ -66,7 +66,7 @@ function Code({ answered, again }: StepProps) {
     onSuccess: answered,
   });
   return (
-    <Sheet title="Enter the code" bot="small">
+    <BotSheet title="Enter the code">
       <Form<"code"> onSend={(values) => send.mutate(values)} foot={
         <>
           <Problem error={send.error} />
@@ -77,7 +77,7 @@ function Code({ answered, again }: StepProps) {
         <Field label="Code from Telegram" name="code" inputMode="numeric" autoComplete="one-time-code" autoFocus
           hint="It is in your Telegram app, in the chat named Telegram." />
       </Form>
-    </Sheet>
+    </BotSheet>
   );
 }
 

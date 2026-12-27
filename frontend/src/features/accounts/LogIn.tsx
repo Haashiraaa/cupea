@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "@/api/http";
 import { healthQuery, signedIn } from "@/api/queries";
 import type { SignedIn } from "@/api/types";
-import { Button, Field, Form, Problem, Sheet, TextLink } from "@/components/ui";
+import { BotSheet, Button, Field, Form, Problem, TextLink } from "@/components/ui";
 import { goInstead } from "@/lib/nav";
 
 export function LogIn() {
@@ -16,7 +16,7 @@ export function LogIn() {
     },
   });
   return (
-    <Sheet title="Log in" back="/" bot="big">
+    <BotSheet title="Log in" back="/" tall>
       <Form<"login" | "password"> onSend={(values) => send.mutate({ ...values, login: values.login.trim() })} foot={
         <>
           <Problem error={send.error} />
@@ -27,6 +27,6 @@ export function LogIn() {
         <Field label="Email or username" name="login" autoComplete="username" autoCapitalize="none" spellCheck={false} />
         <Field label="Password" name="password" type="password" autoComplete="current-password" />
       </Form>
-    </Sheet>
+    </BotSheet>
   );
 }
