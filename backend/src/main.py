@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from backend.src.api.deps import get_db
@@ -24,7 +24,7 @@ from backend.src.exceptions.errors import (
     SourceError,
 )
 from backend.src.logger import report_error
-from backend.src.version import version
+from backend.src.version import release_file, version
 
 # Errors whose message is written for the person. The first match counts, and any other is a 500.
 ANSWERS: list[tuple[type[Exception], int]] = [
@@ -47,6 +47,8 @@ def create_app(web_dir: Path = WEB_DIR) -> FastAPI:
     for router in (auth.router, telegram.router, copying.router):
         app.include_router(router, prefix="/api")
     app.add_api_route("/api/health", health, methods=["GET"])
+    app.add_api_route("/get", get_page, methods=["GET"], include_in_schema=False)
+    app.add_api_route("/cupea.apk", android_app, methods=["GET"], include_in_schema=False)
     for error, _ in ANSWERS:
         app.add_exception_handler(error, told)
     app.add_exception_handler(RequestRateLimited, too_many)  # type: ignore[arg-type]
@@ -82,6 +84,16 @@ def server_error(request: Request, exc: Exception) -> JSONResponse:
 def health(db: Session = Depends(get_db)) -> HealthOut:
     """Says Cupea is running, and whether the app may offer to make an account."""
     return HealthOut(status="ok", version=version(), sign_up_open=queries.has_room(db, get_settings().signup_limit))
+
+
+def get_page() -> RedirectResponse:
+    """A short address to share: the page that says how to put Cupea on a phone."""
+    return RedirectResponse("/#/get")
+
+
+def android_app() -> RedirectResponse:
+    """The Android app of the same release as this server, so the two always fit."""
+    return RedirectResponse(release_file("cupea.apk"))
 
 
 app = create_app()

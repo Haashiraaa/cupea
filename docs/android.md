@@ -1,17 +1,19 @@
 # The Android app
 
-The same screens as in the browser, in an app. The first screen says which Cupea server it uses, and
-**Change** there picks another one. An app that was made without a server asks for it first. Copying goes on at the server, so the phone may be off.
+The same screens as in the browser, in an app. The bottom of the first screen says which Cupea server it uses;
+tap it to pick another one. An app that was made without a server asks for it first. Copying goes on at the
+server, so the phone may be off.
 
 ## Install it
 
-1. On the phone, open the [newest release](https://github.com/haashiraaa/cupea/releases/latest) and download
-   `cupea.apk`.
-2. Open the file. Android asks once whether your browser may install apps: allow it.
-3. Check the server's address at the bottom, or type yours, such as `cupea.example.com`. Then log in or create
-   an account.
+On the phone, open `/get` on your server, such as `cupea.example.com/get`, and follow the three steps there. That
+is also the address to share with other people. Android 7 or newer; an iPhone gets the steps for a Home Screen
+icon.
 
-Update by installing a newer `cupea.apk` over it. You stay logged in. Android 7 or newer.
+When your server runs a newer release than the app, the app shows **Update Cupea**. Tap it, open the
+downloaded file and tap Update. You stay logged in. So deploy the server first: that is what offers the update.
+
+Both give the `cupea.apk` of the release that the server runs (`/cupea.apk`), from GitHub.
 
 ## Make the signing key (once, before the first release with an app)
 

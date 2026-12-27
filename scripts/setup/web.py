@@ -18,9 +18,8 @@ from urllib.request import urlopen
 
 from backend.src.api.web import WEB_DIR
 from backend.src.exceptions.errors import ScreensNotFound
-from backend.src.version import version
+from backend.src.version import release_file, version
 
-ADDRESS = "https://github.com/haashiraaa/cupea/releases/download/cupea-v{version}/cupea-web.tar.gz"
 TIMEOUT_S = 60
 
 
@@ -47,12 +46,12 @@ def put_in_place(archive: Path, folder: Path) -> None:
         new.rename(folder)
 
 
-def main(argv: list[str] | None = None, folder: Path = WEB_DIR, address: str = ADDRESS) -> int:
+def main(argv: list[str] | None = None, folder: Path = WEB_DIR, address: str = "") -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.parse_args(argv)
     with tempfile.TemporaryDirectory() as made:
         archive = Path(made) / "web.tar.gz"
-        download(address.format(version=version()), archive)
+        download(address or release_file("cupea-web.tar.gz"), archive)
         put_in_place(archive, folder)
     print(f"the screens of {version()} are in {folder}; restart the API to use them")
     return 0

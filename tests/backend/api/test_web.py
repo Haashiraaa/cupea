@@ -40,3 +40,9 @@ def test_without_the_files_there_is_only_the_api(database: Path, tmp_path: Path)
     api = TestClient(create_app(tmp_path / "none"))
     assert api.get("/").status_code == 404
     assert api.get("/api/health").status_code == 200
+
+
+def test_a_short_address_leads_to_the_app_of_this_release(app: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("backend.src.version.version", lambda: "1.2.3")
+    assert app.get("/get", follow_redirects=False).headers["location"] == "/#/get"
+    assert app.get("/cupea.apk", follow_redirects=False).headers["location"].endswith("/cupea-v1.2.3/cupea.apk")
